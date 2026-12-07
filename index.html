@@ -1,124 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jarvis AI Assistant - PC Control &amp; AI Automation v103.0 | Tayyab Liger</title>
+<!-- J.A.R.V.I.S LIGER LIVE IRON MAN HUD: paste this where your old AI-core visual was -->
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
-  body{background:linear-gradient(135deg,#07192f 0%,#0b2948 45%,#08203a 100%);color:#f0f9ff;line-height:1.65;overflow-x:hidden}
-  a{text-decoration:none}
-  canvas#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  .page{position:relative;z-index:2}
-  nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:15px 40px;background:rgba(7,25,47,.78);border-bottom:1px solid rgba(125,211,252,.28);backdrop-filter:blur(18px);flex-wrap:wrap;gap:12px}
-  .brand{font-weight:900;color:#7dd3fc;font-size:15px;letter-spacing:1.2px}
-  .links{display:flex;gap:18px;flex-wrap:wrap}
-  .links a{color:#bae6fd;font-size:13px;font-weight:600}
-  .links a:hover{color:#ffffff}
-  .btn-glow{background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#041527;padding:12px 26px;border-radius:30px;font-weight:900;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(56,189,248,.45);transition:.2s;border:none;cursor:pointer}
-  .btn-glow:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 38px rgba(125,211,252,.75)}
-  .btn-glass{border:1px solid rgba(186,230,253,.4);background:rgba(255,255,255,.08);color:#ffffff;padding:12px 24px;border-radius:30px;font-weight:700;font-size:13.5px;backdrop-filter:blur(10px)}
-  .sec{max-width:1180px;margin:0 auto;padding:82px 26px;border-bottom:1px solid rgba(186,230,253,.16)}
-  .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px;min-height:88vh;padding-top:44px}
-  .pill{display:inline-block;background:rgba(125,211,252,.16);border:1px solid rgba(125,211,252,.45);color:#e0f2fe;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:18px}
-  h1{font-size:3.5rem;line-height:1.08;font-weight:900;margin-bottom:18px}
-  h1 span{color:#7dd3fc;display:block}
-  .lead{color:#cbd5e1;font-size:1.08rem;max-width:550px;margin-bottom:28px}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
-  .st{background:rgba(255,255,255,.07);border:1px solid rgba(186,230,253,.25);border-radius:14px;padding:14px;backdrop-filter:blur(12px)}
-  .st b{font-size:1.4rem;color:#7dd3fc;display:block}
-  .st span{font-size:11px;color:#cbd5e1}
-  .orb-box{background:rgba(255,255,255,.06);border:1px solid rgba(186,230,253,.3);border-radius:26px;padding:16px;text-align:center;backdrop-filter:blur(16px)}
-  canvas#orb{width:100%;height:400px;display:block}
-  .kicker{color:#7dd3fc;font-family:Consolas,monospace;font-size:12px;font-weight:800;letter-spacing:1.4px;margin-bottom:8px}
-  h2{font-size:2.35rem;font-weight:900;margin-bottom:12px}
-  .sub{color:#cbd5e1;max-width:740px;margin-bottom:34px}
-  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-  .card{background:rgba(255,255,255,.07);border:1px solid rgba(186,230,253,.25);border-radius:18px;padding:26px;backdrop-filter:blur(14px);transition:.25s}
-  .card:hover{transform:translateY(-4px);border-color:#7dd3fc;background:rgba(255,255,255,.11)}
-  .card h3{margin:10px 0 8px;color:#ffffff}
-  .card p{color:#cbd5e1;font-size:.94rem}
-  .sim{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;background:rgba(255,255,255,.07);border:1px solid rgba(186,230,253,.28);border-radius:20px;padding:24px;backdrop-filter:blur(14px)}
-  .sbtn{width:100%;text-align:left;background:rgba(125,211,252,.14);border:1px solid rgba(125,211,252,.35);color:#ffffff;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;margin-bottom:10px}
-  .sbtn:hover{background:rgba(125,211,252,.28)}
-  #out{background:rgba(4,16,32,.85);border:1px solid rgba(125,211,252,.3);border-radius:14px;padding:18px;font-family:Consolas,monospace;font-size:13px;color:#7dd3fc;min-height:190px}
-  .step{display:flex;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(186,230,253,.25);border-radius:16px;padding:20px;margin-bottom:14px;backdrop-filter:blur(12px)}
-  .num{min-width:44px;height:44px;border-radius:12px;background:#7dd3fc;color:#041527;font-weight:900;display:flex;align-items:center;justify-content:center}
-  .step h4{color:#ffffff;margin-bottom:4px}
-  .step p{color:#cbd5e1;font-size:.94rem}
-  .cta-end{text-align:center;background:rgba(125,211,252,.14);border:1px solid #7dd3fc;border-radius:24px;padding:52px 24px}
-  footer{text-align:center;padding:32px 20px 80px;color:#cbd5e1;font-size:13px}
-  .dock{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(7,25,47,.9);border-top:1px solid #7dd3fc;padding:10px 20px;display:flex;justify-content:center;align-items:center;gap:16px;backdrop-filter:blur(12px);flex-wrap:wrap}
-  @media(max-width:860px){.hero,.sim{grid-template-columns:1fr}h1{font-size:2.4rem}.stats{grid-template-columns:repeat(2,1fr)}}
+.liger-live-hud{
+  position:relative; width:100%; max-width:720px; min-height:500px;
+  margin:auto; overflow:hidden; border:1px solid #58dfff44;
+  border-radius:24px; background:#030a0d;
+  box-shadow:0 0 45px #00d9ff18,inset 0 0 55px #00d9ff0b;
+}
+.liger-live-hud .hud-image{
+  width:100%; height:100%; min-height:500px; object-fit:contain;
+  display:block; filter:contrast(1.08) saturate(1.25);
+  animation:hudBreath 4s ease-in-out infinite;
+}
+.liger-live-hud:before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#36e9ff0b 4px 5px);
+  mix-blend-mode:screen; animation:scanMove 7s linear infinite;
+}
+.liger-live-hud:after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+  background:radial-gradient(ellipse at center,transparent 45%,#02070bc9 100%);
+}
+.liger-live-hud .hud-tag{
+  position:absolute; z-index:5; top:18px; left:20px;
+  color:#8cefff; font:700 11px monospace; letter-spacing:.16em;
+  text-shadow:0 0 12px #00dfff; animation:tagBlink 3s infinite;
+}
+.liger-live-hud .hud-power{
+  position:absolute; z-index:5; bottom:22px; left:50%; transform:translateX(-50%);
+  width:min(82%,390px); color:#b8faff; font:12px monospace; letter-spacing:.1em;
+  border:1px solid #4cecff77; background:#031116cc; padding:10px 13px;
+  box-shadow:0 0 22px #00dfff22; backdrop-filter:blur(5px);
+}
+.liger-live-hud .power-track{height:5px;background:#12303a;margin-top:8px;overflow:hidden}
+.liger-live-hud .power-fill{height:100%;width:100%;background:linear-gradient(90deg,#00baff,#9cffff);
+  box-shadow:0 0 15px #00eaff; animation:powerPulse 2.8s ease-in-out infinite}
+.liger-live-hud canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+@keyframes hudBreath{0%,100%{filter:contrast(1.05) saturate(1.15) brightness(.92)}50%{filter:contrast(1.12) saturate(1.4) brightness(1.12)}}
+@keyframes scanMove{from{background-position:0 0}to{background-position:0 220px}}
+@keyframes tagBlink{0%,100%{opacity:1}50%{opacity:.68}}
+@keyframes powerPulse{0%,100%{opacity:.78}50%{opacity:1}}
+@media(max-width:600px){.liger-live-hud,.liger-live-hud .hud-image{min-height:380px}.liger-live-hud .hud-power{font-size:10px}}
 </style>
-</head>
-<body>
-<canvas id="particles"></canvas>
-<div class="page">
-<nav>
-  <div class="brand">⚡ JARVIS AI v103.0 • TAYYAB LIGER</div>
-  <div class="links"><a href="#features">Features</a><a href="#demo">Live Simulator</a><a href="#dashboard">Dashboard</a><a href="#setup">Full Setup Guide</a></div>
-  <a class="btn-glow" href="https://github.com">⬇ Download Free EXE</a>
-</nav>
 
-<section class="sec hero">
-  <div>
-    <div class="pill">✨ OPERATED BY TAYYAB LIGER • WINDOWS 10/11 + PHONE LIVE CALL</div>
-    <h1>Jarvis AI Assistant<span>PC Control &amp; AI Automation</span></h1>
-    <p class="lead">Luminous voice-first Windows AI Operating System that talks in sweet natural voice, controls your hardware, automates WhatsApp Desktop, streams your screen to your phone, and protects every action with V103 Zero-Trust Security.</p>
-    <div class="cta-row">
-      <a class="btn-glow" style="padding:15px 30px;font-size:15px" href="https://github.com">⬇ Download Jarvis_AI_Assistant_Tayyab_Liger.exe</a>
-      <a class="btn-glass" href="#setup">📖 Full Setup Guide ↓</a>
-    </div>
-    <div class="stats">
-      <div class="st"><b>100+</b><span>Core Engines</span></div>
-      <div class="st"><b>69,620+</b><span>Indexed Skills</span></div>
-      <div class="st"><b>&lt; 0.3s</b><span>Voice Speed</span></div>
-      <div class="st"><b>Free</b><span>Lifetime EXE</span></div>
-    </div>
+<div class="liger-live-hud">
+  <div class="hud-tag">LIGER // IRON HUD ONLINE</div>
+  <img class="hud-image" src="JARVIS_IronMan_Live_HUD.webp" alt="Iron Man inspired J.A.R.V.I.S futuristic glowing HUD visual">
+  <canvas id="ligerHudParticles"></canvas>
+  <div class="hud-power">
+    <div style="display:flex;justify-content:space-between"><span>POWER LEVEL</span><strong>100.0%</strong></div>
+    <div class="power-track"><div class="power-fill"></div></div>
+    <div style="margin-top:7px;opacity:.65;font-size:9px">ARC CORE · LIVE VISUAL EFFECT</div>
   </div>
-  <div class="orb-box">
-    <canvas id="orb"></canvas>
-    <p style="font-size:12px;color:#bae6fd">Interactive 3D Particle Core — Move mouse to rotate</p>
-  </div>
-</section>
-
-<section class="sec" id="features">
-  <div class="kicker">COMPLETE CAPABILITIES</div>
-  <h2>Everything inside Jarvis AI Assistant v103.0</h2>
-  <p class="sub">Operated by <b>Tayyab Liger</b> — built to control your PC, phone, and daily workflow effortlessly.</p>
-  <div class="grid3">
-    <div class="card"><div>🎙️</div><h3>Sweet Multilingual Voice</h3><p>Speak in Urdu, Hindi, English, or Arabic and get fast, natural female neural voice replies.</p></div>
-    <div class="card"><div>🌀</div><h3>1-Click Transparent Hologram HUD</h3><p>Switch instantly between the Full Command Center Dashboard and a Floating 3D Particle Hologram.</p></div>
-    <div class="card"><div>⚡</div><h3>1-Shot Chained Task Execution</h3><p>Say "Create a report file and open it"—Jarvis asks permission once and executes every step automatically.</p></div>
-    <div class="card"><div>📱</div><h3>Mobile Live Voice Call (:8080)</h3><p>Call your PC from your phone over Wi-Fi, run commands hands-free, and view live desktop screenshots.</p></div>
-    <div class="card"><div>💬</div><h3>WhatsApp Desktop Automation</h3><p>Send messages through installed WhatsApp Desktop just by speaking the contact name and message.</p></div>
-    <div class="card"><div>🔐</div><h3>V103 Zero-Trust Permission Firewall</h3><p>Single-use signed approval tokens, SHA-256 module integrity checks, and an instant Kill Switch.</p></div>
-  </div>
-</section>
-
-<section class="sec" id="demo">
-  <div class="kicker">INTERACTIVE SIMULATOR</div>
-  <h2>Test how Jarvis responds right here</h2>
-  <p class="sub">Click any command button below to preview live execution.</p>
-  <div class="sim">
-    <div>
-      <button class="sbtn" onclick="sim('creator')">🎙️ "Tumhe kisne banaya hai?"</button>
-      <button class="sbtn" onclick="sim('chain')">⚡ "Report file banao aur open karo"</button>
-      <button class="sbtn" onclick="sim('hw')">📶 "Wi-Fi status &amp; Brightness 40%"</button>
-      <button class="sbtn" onclick="sim('wa')">💬 "WhatsApp par Ali ko message karo Hello"</button>
-    </div>
-    <div id="out">[J.A.R.V.I.S v103.0 ONLINE — OPERATED BY TAYYAB LIGER]<br>• Live Particle Engine: ACTIVE<br>• Click any command on the left to test...</div>
-  </div>
-</section>
-
-<section class="sec" id="dashboard" style="text-align:center">
-  <div class="kicker">LIVE COMMAND CENTER</div>
-  <h2>Inside Your Desktop Command Center</h2>
-  <p class="sub" style="margin:0 auto 24px">Real-time CPU, RAM &amp; Battery telemetry, Pending Approvals firewall, and 1-Click Hologram HUD switcher.</p>
-  <img src="./dashboard.jpg" alt="Jarvis Dashboard" style="width:100%;max-width:940px;border-radius:18px;border:1px solid rgba(186,230,253,.35)" onerror="this.style.display='none'">
-</section>
-
-<section class="sec" id="setup">
-  <div class="kicker">COMPLETE STEP-BY-STEP SETUP GUIDE</div>
-  <h2>How to Download, Install &amp; Run Jarvis v103.0</h2>
+</div>
+<script>
+(()=>{
+ const c=document.getElementById('ligerHudParticles'),ctx=c.getContext('2d');
+ let w,h,pts=[];
+ function size(){const r=c.getBoundingClientRect();w=c.width=r.width*devicePixelRatio;h=c.height=r.height*devicePixelRatio;
+   pts=Array.from({length:55},()=>({x:Math.random()*w,y:Math.random()*h,v:(Math.random()*.45+.12)*devicePixelRatio,r:Math.random()*1.5+.4}))}
+ function draw(){ctx.clearRect(0,0,w,h);pts.forEach(p=>{p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);
+   ctx.fillStyle='rgba(85,230,255,'+(Math.random()*.55+.2)+')';ctx.shadowBlur=8*devicePixelRatio;ctx.shadowColor='#00dfff';ctx.fill()});
+   requestAnimationFrame(draw)}
+ size();draw();addEventListener('resize',size);
+})();
+</script>
+<!-- Keep JARVIS_IronMan_Live_HUD.webp beside your HTML file. -->
