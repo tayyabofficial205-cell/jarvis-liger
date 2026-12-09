@@ -1,183 +1,427 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>J.A.R.V.I.S AI v10.0 — 70,000+ Features Virtual AI Assistant</title>
-  <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: #030712;
       color: #f8fafc;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-    .font-cyber {
-      font-family: 'Orbitron', sans-serif;
-    }
-    .bg-grid {
-      background-image: radial-gradient(rgba(34, 211, 238, 0.12) 1px, transparent 1px);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-image: radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px);
       background-size: 32px 32px;
+      overflow-x: hidden;
+      line-height: 1.6;
     }
-    .glow-cyan {
-      box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
-    }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.65);
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(3, 7, 18, 0.88);
       backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #ffffff;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 12px #22d3ee;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #22d3ee;
+    }
+    .nav-btns {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-outline {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .btn-outline:hover {
+      border-color: #22d3ee;
+    }
+    .btn-primary {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #67e8f9;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      padding: 110px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .glow-bg {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #67e8f9;
+      margin-bottom: 16px;
+      z-index: 1;
+    }
+    .green-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    /* PARTICLE CANVAS */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 360px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+    #aiParticleCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-label {
+      position: absolute;
+      bottom: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #67e8f9;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 800;
+      max-width: 850px;
+      line-height: 1.15;
+      z-index: 1;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin-top: 16px;
+      color: #94a3b8;
+      max-width: 650px;
+      font-size: 17px;
+      z-index: 1;
+    }
+    .download-bar {
+      margin-top: 28px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      z-index: 1;
+    }
+
+    /* FEATURES SECTION */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+    .tag {
+      color: #22d3ee;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .section-header h2 {
+      font-size: 38px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .section-header p {
+      color: #94a3b8;
+      margin-top: 12px;
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover {
+      border-color: rgba(34, 211, 238, 0.6);
+      transform: translateY(-3px);
+    }
+    .stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: #22d3ee;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* FEATURES CARDS */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .feat-code {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #22d3ee;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .card p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* HUD DASHBOARD INSIDE FEATURES */
+    .hud-wrapper {
+      margin-top: 72px;
+    }
+    .hud-box {
+      background: rgba(9, 14, 28, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 35px rgba(6, 182, 212, 0.2);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 980px;
+      margin: 24px auto 0;
+    }
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #22d3ee;
+      gap: 10px;
+    }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+    .hud-item {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .hud-item small {
+      color: #64748b;
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .hud-item strong {
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+    .arc-core {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 4px solid #22d3ee;
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.45), inset 0 0 25px rgba(34, 211, 238, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .arc-core span {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: #ffffff;
+    }
+    .arc-core small {
+      font-size: 11px;
+      color: #34d399;
+      margin-top: 4px;
+    }
+    .hud-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #94a3b8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid rgba(34, 211, 238, 0.15);
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero h1 { font-size: 32px; }
     }
   </style>
 </head>
-<body class="bg-grid">
+<body>
 
   <!-- NAVBAR -->
-  <header class="fixed top-0 w-full z-50 bg-[#030712]/80 backdrop-blur-md border-b border-cyan-500/20">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="w-3 h-3 rounded-full bg-cyan-400 animate-ping"></span>
-        <span class="font-cyber font-bold text-lg tracking-widest text-white">J.A.R.V.I.S AI</span>
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>J.A.R.V.I.S AI</span>
       </div>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
-        <a href="#home" class="hover:text-cyan-400 transition">Home</a>
-        <a href="#features" class="hover:text-cyan-400 transition">70,000+ Features</a>
-        <a href="#dashboard" class="hover:text-cyan-400 transition">HUD Dashboard</a>
-        <a href="#iphone" class="hover:text-cyan-400 transition">Windows & iPhone</a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#features">70,000+ Features</a>
+        <a href="#dashboard">HUD Dashboard</a>
+        <a href="#download">Download</a>
       </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="#features" class="hidden sm:inline-block px-4 py-2 rounded-full border border-slate-700 text-sm hover:border-cyan-400 transition">Explore</a>
-        <a href="#download" class="px-5 py-2 rounded-full bg-white text-black font-semibold text-sm hover:bg-cyan-300 transition">Get Started →</a>
+      <div class="nav-btns">
+        <a href="#features" class="btn-outline">Explore</a>
+        <a href="#download" class="btn-primary">Get Started →</a>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION: PARTICLE-TO-GIRL AI ASSISTANT -->
-  <section id="home" class="relative min-h-screen pt-28 pb-20 flex flex-col items-center justify-center text-center px-6 overflow-hidden">
-    <!-- Ambient Background Glow -->
-    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+  <!-- HERO SECTION WITH PARTICLE-TO-GIRL AI ASSISTANT -->
+  <section id="home" class="hero">
+    <div class="glow-bg"></div>
 
-    <!-- Status Pill -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-cyber tracking-widest text-cyan-300 mb-6">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <div class="status-pill">
+      <span class="green-dot"></span>
       NEURAL HOLOGRAM // VIRTUAL AI ASSISTANT ONLINE
     </div>
 
-    <!-- Particle Canvas Container (Forms Holographic Girl AI Assistant) -->
-    <div class="relative w-full max-w-lg h-[360px] mx-auto mb-6 flex items-center justify-center">
-      <canvas id="aiParticleCanvas" class="w-full h-full"></canvas>
-      <div class="absolute bottom-2 px-4 py-1 rounded-full bg-slate-900/80 border border-cyan-400/30 text-[11px] font-cyber tracking-widest text-cyan-300">
-        ARIA // NEURAL PARTICLE MATRIX ACTIVE
-      </div>
+    <!-- PARTICLE ANIMATION CANVAS -->
+    <div class="canvas-box">
+      <canvas id="aiParticleCanvas"></canvas>
+      <div class="canvas-label">ARIA // NEURAL PARTICLE MATRIX ACTIVE</div>
     </div>
 
-    <!-- Main Headline -->
-    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight">
-      Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">Virtual AI Assistant</span> that lives inside the system
+    <h1>
+      Your <span class="gradient-text">Virtual AI Assistant</span> that lives inside the system
     </h1>
-    <p class="mt-4 text-slate-400 max-w-2xl text-base sm:text-lg">
-      Powered by <strong class="text-white">70,000+ autonomous features</strong>. Watch her materialize from quantum particles to control your PC, code, automate workflows, and assist you in real time.
-    </p>
-
-    <!-- Action Bar -->
-    <div id="download" class="mt-8 flex flex-wrap items-center justify-center gap-4 glass-card px-5 py-3 rounded-full">
-      <span class="text-xs sm:text-sm text-slate-300">
-        <strong class="text-white">J.A.R.V.I.S AI v10.0</strong> • Free for Windows & iPhone
-      </span>
-      <button onclick="alert('J.A.R.V.I.S AI v10.0 Installer Started!')" class="px-5 py-2 rounded-full bg-white text-black font-semibold text-sm hover:bg-cyan-300 transition">
-        Download Now ↓
-      </button>
-    </div>
-  </section>
-
-  <!-- 70,000+ FEATURES SECTION -->
-  <section id="features" class="py-24 px-6 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <span class="text-cyan-400 font-cyber text-xs tracking-widest uppercase">Massive Neural Capability</span>
-      <h2 class="text-3xl sm:text-5xl font-bold mt-2">
-        Over <span class="text-cyan-400">70,000+</span> Built-In AI Features
-      </h2>
-      <p class="text-slate-400 mt-4">
-        From deep OS automation and instant software engineering to voice-controlled cyber defense—every module is ready out of the box.
-      </p>
-    </div>
-
-    <!-- Stats Row -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-      <div class="glass-card p-6 rounded-2xl text-center">
-        <div class="text-3xl font-cyber font-bold text-cyan-400">70,000+</div>
-        <div class="text-xs text-slate-400 mt-1">Total AI Commands & Skills</div>
-      </div>
-      <div class="glass-card p-6 rounded-2xl text-center">
-        <div class="text-3xl font-cyber font-bold text-emerald-400">12,500+</div>
-        <div class="text-xs text-slate-400 mt-1">System & OS Automations</div>
-      </div>
-      <div class="glass-card p-6 rounded-2xl text-center">
-        <div class="text-3xl font-cyber font-bold text-purple-400">25,000+</div>
-        <div class="text-xs text-slate-400 mt-1">Coding & Dev Generators</div>
-      </div>
-      <div class="glass-card p-6 rounded-2xl text-center">
-        <div class="text-3xl font-cyber font-bold text-amber-400">0.08s</div>
-        <div class="text-xs text-slate-400 mt-1">Neural Voice Response</div>
-      </div>
-    </div>
-
-    <!-- Feature Categories Grid -->
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="glass-card p-6 rounded-2xl hover:border-cyan-400/60 transition">
-        <div class="text-cyan-400 font-cyber text-sm mb-2">01 // SYSTEM CONTROL (15,000+ Tools)</div>
-        <h3 class="text-xl font-bold mb-2">Full Windows & iPhone Sync</h3>
-        <p class="text-sm text-slate-400">Control files, launch apps, monitor CPU/RAM, send WhatsApp/Emails, and manage system settings using natural voice.</p>
-      </div>
-
-      <div class="glass-card p-6 rounded-2xl hover:border-cyan-400/60 transition">
-        <div class="text-emerald-400 font-cyber text-sm mb-2">02 // CODE & WEB ENGINE (25,000+ Tools)</div>
-        <h3 class="text-xl font-bold mb-2">Autonomous Developer Mode</h3>
-        <p class="text-sm text-slate-400">Writes full-stack websites, debugs Python/JS/C++ in real time, pushes to GitHub, and deploys apps automatically.</p>
-      </div>
-
-      <div class="glass-card p-6 rounded-2xl hover:border-cyan-400/60 transition">
-        <div class="text-purple-400 font-cyber text-sm mb-2">03 // VISION & SECURITY (18,000+ Tools)</div>
-        <h3 class="text-xl font-bold mb-2">Real-Time Screen & Threat Scan</h3>
-        <p class="text-sm text-slate-400">Reads your screen live, summarizes documents, blocks suspicious processes, and protects personal privacy 24/7.</p>
-      </div>
-
-      <div class="glass-card p-6 rounded-2xl hover:border-cyan-400/60 transition">
-        <div class="text-pink-400 font-cyber text-sm mb-2">04 // HOLOGRAPHIC COMPANION</div>
-        <h3 class="text-xl font-bold mb-2">Emotion & Voice Synthesis</h3>
-        <p class="text-sm text-slate-400">Interactive female AI avatar with lip-sync, natural Urdu/Hindi/English conversation, and context memory.</p>
-      </div>
-
-      <div class="glass-card p-6 rounded-2xl hover:border-cyan-400/60 transition">
-        <div class="text-amber-400 font-cyber text-sm mb-2">05 // RESEARCH & TRADING (12,000+ Tools)</div>
-        <h3 class="text-xl font-bold mb-2">Live Market & Web Intelligence</h3>
-        <p class="text-sm text-slate-400">Scans global news, analyzes charts, summarizes YouTube videos, and compiles deep research reports in seconds.</p>
-      </div>
-
-      <div class="glass-card p-6 rounded-2xl hover:border-cyan-400/60 transition">
-        <div class="text-sky-400 font-cyber text-sm mb-2">06 // OFFLINE NEURAL CORE</div>
-        <h3 class="text-xl font-bold mb-2">Works Without Internet</h3>
-        <p class="text-sm text-slate-400">Core 10,000+ local system commands run directly on your hardware with zero latency and 100% offline privacy.</p>
-      </div>
-    </div>
-
-    <!-- HUD DASHBOARD MOVED HERE (INSIDE FEATURES SECTION) -->
-    <div id="dashboard" class="mt-20">
-      <div class="text-center mb-8">
-        <span class="text-xs font-cyber tracking-widest text-cyan-400">LIVE SYSTEM TELEMETRY</span>
-        <h3 class="text-2xl sm:text-3xl font-bold mt-1">J.A.R.V.I.S // IRON HUD Command Center</h3>
-        <p class="text-sm text-slate-400 mt-1">Monitor all 70,000+ active neural modules from one unified interface.</p>
-      </div>
-
-      <div class="glass-card rounded-3xl p-6 sm:p-8 glow-cyan border border-cyan-400/40 max-w-5xl mx-auto">
-        <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-4 mb-6 gap-2">
-          <div class="font-cyber text-xs tracking-widest text-cyan-400">J.A.R.V.I.S // IRON HUD ONLINE</div>
-          <div class="flex items-center gap-4 text-xs text-emerald-400 font-mono">
-            <span>● 70,412 MODULES LOADED</span>
-            <span>CPU: 14%</span>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 items-center">
+    <p>
