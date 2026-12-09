@@ -11,715 +11,76 @@
       background-color: #020617;
       color: #f8fafc;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-image:
-        radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, #020617, #040c1e, #020617);
+      background-image: radial-gradient(rgba(34, 211, 238, 0.15) 1px, transparent 1px), linear-gradient(to bottom, #020617, #040c1e, #020617);
       background-size: 28px 28px, 100% 100%;
       overflow-x: hidden;
       line-height: 1.6;
     }
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      background: rgba(2, 6, 23, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(34, 211, 238, 0.25);
-    }
-    .nav-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 3px;
-      color: #fff;
-      text-decoration: none;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 12px #22d3ee;
-    }
+    header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(2, 6, 23, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(34, 211, 238, 0.25); }
+    .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 3px; color: #fff; text-decoration: none; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 12px #22d3ee; }
     .nav-links { display: flex; gap: 22px; }
     .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 500; }
     .nav-links a:hover { color: #22d3ee; }
     .nav-actions { display: flex; gap: 10px; }
-    .btn-ghost {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 13px;
-      background: transparent;
-      cursor: pointer;
-    }
-    .btn-solid {
-      padding: 9px 20px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ffffff, #cffafe);
-      color: #020617;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 13px;
-      border: none;
-      cursor: pointer;
-    }
-    .hero {
-      min-height: 100vh;
-      padding: 100px 24px 70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #67e8f9;
-      margin-bottom: 14px;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-    }
-    .stage {
-      position: relative;
-      width: 100%;
-      max-width: 620px;
-      height: 440px;
-      margin: 0 auto 18px;
-      border-radius: 26px;
-      background: radial-gradient(circle at 50% 42%, rgba(14, 116, 144, 0.25), rgba(2, 6, 23, 0.92) 72%);
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      box-shadow: 0 0 55px rgba(6, 182, 212, 0.22);
-      overflow: hidden;
-    }
+    .btn-ghost { padding: 8px 16px; border-radius: 999px; border: 1px solid #334155; color: #e2e8f0; text-decoration: none; font-size: 13px; background: transparent; cursor: pointer; }
+    .btn-solid { padding: 9px 20px; border-radius: 999px; background: linear-gradient(90deg, #ffffff, #cffafe); color: #020617; font-weight: 700; text-decoration: none; font-size: 13px; border: none; cursor: pointer; box-shadow: 0 0 20px rgba(34, 211, 238, 0.35); }
+    .hero { min-height: 100vh; padding: 100px 24px 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(34, 211, 238, 0.4); font-size: 11px; letter-spacing: 2px; color: #67e8f9; margin-bottom: 14px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .stage { position: relative; width: 100%; max-width: 620px; height: 430px; margin: 0 auto 18px; border-radius: 26px; background: radial-gradient(circle at 50% 42%, rgba(14, 116, 144, 0.28), rgba(2, 6, 23, 0.95) 72%); border: 1px solid rgba(34, 211, 238, 0.4); box-shadow: 0 0 55px rgba(6, 182, 212, 0.25); overflow: hidden; }
     #aiCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
-    .stage-hud {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      background: rgba(2, 6, 23, 0.92);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: #67e8f9;
-      white-space: nowrap;
-    }
-    .morph-btn {
-      background: rgba(34, 211, 238, 0.22);
-      border: 1px solid #22d3ee;
-      color: #fff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 10px;
-      cursor: pointer;
-    }
+    .stage-hud { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: rgba(2, 6, 23, 0.92); border: 1px solid rgba(34, 211, 238, 0.45); padding: 6px 16px; border-radius: 999px; font-size: 11px; letter-spacing: 1.5px; color: #67e8f9; white-space: nowrap; }
+    .morph-btn { background: rgba(34, 211, 238, 0.22); border: 1px solid #22d3ee; color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 10px; cursor: pointer; }
     .hero h1 { font-size: 46px; font-weight: 800; max-width: 880px; line-height: 1.15; }
-    .grad {
-      background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .grad { background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero-sub { margin-top: 14px; color: #94a3b8; max-width: 680px; font-size: 16.5px; }
-    .cta-box {
-      margin-top: 24px;
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-    }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 85px 24px; }
-    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+    .cta-box { margin-top: 24px; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; padding: 12px 24px; border-radius: 999px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(34, 211, 238, 0.35); }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 45px; }
     .sec-tag { color: #22d3ee; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
     .sec-head h2 { font-size: 36px; font-weight: 800; margin-top: 8px; }
     .sec-head p { color: #94a3b8; margin-top: 10px; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 45px; }
-    .stat-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: 18px;
-      padding: 24px;
-      text-align: center;
-    }
+    .stat-card { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(34, 211, 238, 0.25); border-radius: 18px; padding: 24px; text-align: center; }
     .stat-val { font-size: 34px; font-weight: 800; color: #22d3ee; }
     .stat-lbl { font-size: 13px; color: #94a3b8; margin-top: 4px; }
     .filter-bar { display: flex; justify-content: center; margin-bottom: 32px; }
-    .search-input {
-      width: 100%;
-      max-width: 480px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
+    .search-input { width: 100%; max-width: 480px; padding: 13px 22px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(34, 211, 238, 0.45); color: #fff; font-size: 14px; outline: none; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
-    .f-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      border-radius: 20px;
-      padding: 24px;
-    }
-    .f-badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: #22d3ee;
-      background: rgba(34, 211, 238, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
+    .f-card { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 20px; padding: 24px; }
+    .f-badge { display: inline-block; font-size: 11px; letter-spacing: 1.5px; color: #22d3ee; background: rgba(34, 211, 238, 0.12); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 700; }
     .f-card h3 { font-size: 19px; margin-bottom: 8px; color: #fff; }
     .f-card p { font-size: 14px; color: #94a3b8; margin-bottom: 12px; }
     .f-list { list-style: none; font-size: 13px; color: #cbd5e1; }
     .f-list li { padding: 5px 0; border-top: 1px solid rgba(51, 65, 85, 0.45); }
-    .jarvis-app {
-      background: #060b14;
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      border-radius: 18px;
-      box-shadow: 0 0 50px rgba(6, 182, 212, 0.22);
-      overflow: hidden;
-      margin-top: 25px;
-      font-size: 12px;
-    }
-    .j-topbar {
-      background: #08101e;
-      border-bottom: 1px solid #16243b;
-      padding: 10px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .jarvis-app { background: #060b14; border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 18px; box-shadow: 0 0 50px rgba(6, 182, 212, 0.22); overflow: hidden; margin-top: 25px; font-size: 12px; }
+    .j-topbar { background: #08101e; border-bottom: 1px solid #16243b; padding: 10px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .j-title { font-weight: 800; letter-spacing: 2px; color: #38bdf8; font-size: 14px; }
     .j-sub { font-size: 10px; color: #64748b; letter-spacing: 1.5px; }
     .j-modes { color: #38bdf8; letter-spacing: 2px; font-size: 11px; font-weight: 700; }
     .j-body { display: grid; grid-template-columns: 205px 1fr 270px; min-height: 540px; }
-    .j-sidebar {
-      background: #070d18;
-      border-right: 1px solid #16243b;
-      padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .j-sidebar { background: #070d18; border-right: 1px solid #16243b; padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; }
     .j-menu-item { padding: 6px 10px; border-radius: 6px; color: #94a3b8; font-size: 11.5px; margin-bottom: 2px; }
-    .j-menu-item.active {
-      background: rgba(34, 211, 238, 0.14);
-      color: #22d3ee;
-      border-left: 2px solid #22d3ee;
-      font-weight: 700;
-    }
-    .j-main {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: radial-gradient(circle at center, #0a1628 0%, #060b14 100%);
-    }
+    .j-menu-item.active { background: rgba(34, 211, 238, 0.14); color: #22d3ee; border-left: 2px solid #22d3ee; font-weight: 700; }
+    .j-main { padding: 14px; display: flex; flex-direction: column; gap: 12px; background: radial-gradient(circle at center, #0a1628 0%, #060b14 100%); }
     .j-status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .j-stat-box {
-      background: rgba(12, 22, 38, 0.9);
-      border: 1px solid #1b314d;
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
+    .j-stat-box { background: rgba(12, 22, 38, 0.9); border: 1px solid #1b314d; border-radius: 8px; padding: 8px 10px; }
     .j-stat-box small { display: block; font-size: 9.5px; color: #64748b; letter-spacing: 1px; }
     .j-stat-box strong { font-size: 13px; color: #e2e8f0; }
     .j-center-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; flex: 1; }
-    .j-box {
-      background: rgba(10, 19, 34, 0.9);
-      border: 1px solid #1b314d;
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .j-box-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10.5px;
-      color: #38bdf8;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-    .j-agent-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
-      font-size: 11px;
-    }
-    .j-core-display {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 1px solid #1b314d;
-      border-radius: 10px;
-      padding: 14px;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 70%);
-    }
-    .j-avatar-ring {
-      width: 125px;
-      height: 125px;
-      border-radius: 50%;
-      border: 3px solid #22d3ee;
-      box-shadow: 0 0 28px rgba(34, 211, 238, 0.5), inset 0 0 20px rgba(34, 211, 238, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    <div id="dashboard" style="margin-top: 85px;">
-      <div class="sec-head">
-        <span class="sec-tag">Live Desktop Interface Preview</span>
-        <h2>J.A.R.V.I.S v10.0 // Intelligent Desktop Companion</h2>
-        <p>This is the exact Command Center interface you get inside the software after installation.</p>
-      </div>
-
-      <div class="jarvis-app">
-        <div class="j-topbar">
-          <div>
-            <div class="j-title">J.A.R.V.I.S.</div>
-            <div class="j-sub">INTELLIGENT DESKTOP COMPANION // COMMAND CENTER</div>
-          </div>
-          <div class="j-modes">« INTELLIGENCE • AUTOMATION • CONTROL »</div>
-          <div style="color:#34d399; font-size:11px;">● HOLOGRAM HUD ACTIVE</div>
-        </div>
-
-        <div class="j-body">
-          <div class="j-sidebar">
-            <div>
-              <div class="j-menu-item active">› Dashboard</div>
-              <div class="j-menu-item">• AI Brain / Model Center</div>
-              <div class="j-menu-item">• Agent Hub</div>
-              <div class="j-menu-item">• Task Manager</div>
-              <div class="j-menu-item">• Computer Control</div>
-              <div class="j-menu-item">• Coding Workspace</div>
-              <div class="j-menu-item">• Research Hub</div>
-              <div class="j-menu-item">• Browser Workspace</div>
-              <div class="j-menu-item">• Memory Center</div>
-              <div class="j-menu-item">• Knowledge Base</div>
-              <div class="j-menu-item">• File Intelligence</div>
-              <div class="j-menu-item">• Email Workspace</div>
-              <div class="j-menu-item">• Calendar Intelligence</div>
-              <div class="j-menu-item">• Automation Hub</div>
-              <div class="j-menu-item">• Skills Marketplace (70k+)</div>
-              <div class="j-menu-item">• Security Center</div>
-            </div>
-            <div style="border-top:1px solid #16243b; padding-top:8px;">
-              <strong style="color:#fff;">JARVIS v10.0</strong>
-              <div style="color:#34d399; font-size:10px;">● SYSTEM READY</div>
-            </div>
-          </div>
-
-          <div class="j-main">
-            <div class="j-status-row">
-              <div class="j-stat-box">
-                <small>AI MODEL</small>
-                <strong style="color:#38bdf8;">Neural Pro (DEEP)</strong>
-              </div>
-              <div class="j-stat-box">
-                <small>AI STATUS</small>
-                <strong style="color:#34d399;">✓ Active Ready</strong>
-              </div>
-              <div class="j-stat-box">
-                <small>VOICE STATUS</small>
-                <strong style="color:#22d3ee;">🎙 Listening...</strong>
-              </div>
-              <div class="j-stat-box">
-                <small>ACTIVE TASK</small>
-                <strong style="color:#fbbf24;">Processing (100%)</strong>
-              </div>
-            </div>
-
-            <div class="j-center-grid">
-              <div class="j-box">
-                <div class="j-box-head">
-                  <span>AI AGENTS (10)</span>
-                  <span>VIEW ALL</span>
-                </div>
-                <div class="j-agent-row"><span>● Research Agent</span><span style="color:#38bdf8;">Analyzing data...</span></div>
-                <div class="j-agent-row"><span>● Planning Agent</span><span style="color:#34d399;">Planning steps...</span></div>
-                <div class="j-agent-row"><span>● Coding Agent</span><span style="color:#22d3ee;">Writing code...</span></div>
-                <div class="j-agent-row"><span>● Security Agent</span><span style="color:#34d399;">Monitoring security...</span></div>
-                <div class="j-agent-row"><span>● Browser Agent</span><span style="color:#38bdf8;">Searching web...</span></div>
-                <div class="j-agent-row"><span>● Review Agent</span><span style="color:#fbbf24;">Checking results...</span></div>
-                <div class="j-agent-row"><span>● Computer Control</span><span style="color:#22d3ee;">Operating system...</span></div>
-                <div class="j-agent-row"><span>● Document Agent</span><span style="color:#a855f7;">Generating report...</span></div>
-                <div class="j-agent-row"><span>● Memory Agent</span><span style="color:#34d399;">Storing knowledge...</span></div>
-                <div class="j-agent-row"><span>● Email Agent</span><span style="color:#38bdf8;">Managing emails...</span></div>
-              </div>
-
-              <div class="j-core-display">
-                <div class="j-avatar-ring">
-                  <strong style="font-size:18px; letter-spacing:2px; color:#fff;">JARVIS</strong>
-                  <span style="font-size:10px; color:#34d399;">ARIA CORE</span>
-                </div>
-                <div style="font-weight:800; letter-spacing:3px; color:#fff;">J A R V I S</div>
-                <div style="font-size:10px; color:#38bdf8; letter-spacing:1.5px;">PERSONAL AI • VOICE • COMPUTER CONTROL</div>
-                <div class="j-prompt-bar">🎙 How can I help you today?</div>
-              </div>
-            </div>
-
-            <div class="j-box">
-              <div class="j-box-head">
-                <span>QUICK ACTIONS</span>
-                <span>70,000+ COMMANDS</span>
-              </div>
-              <div class="j-quick-grid">
-                <div class="j-qbtn">⚡<br>!goal</div>
-                <div class="j-qbtn">🔍<br>!research</div>
-                <div class="j-qbtn">&lt;/&gt;<br>!code</div>
-                <div class="j-qbtn">⚙<br>!automate</div>
-                <div class="j-qbtn">🌐<br>!translate</div>
-                <div class="j-qbtn">❖<br>!hub</div>
-                <div class="j-qbtn">📊<br>!analytics</div>
-                <div class="j-qbtn">☰<br>!settings</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="j-right">
-            <div class="j-box">
-              <div class="j-box-head"><span>SYSTEM HEALTH</span><span style="color:#34d399;">OPTIMAL</span></div>
-              <div style="font-size:11px; color:#cbd5e1;">CPU: <strong style="color:#22d3ee;">14%</strong> &nbsp;|&nbsp; RAM: <strong style="color:#34d399;">48%</strong> &nbsp;|&nbsp; DISK: <strong>34%</strong></div>
-            </div>
-
-            <div class="j-box">
-              <div class="j-box-head"><span>UPCOMING EVENTS</span><span>CALENDAR</span></div>
-              <div style="font-size:11px; color:#cbd5e1; line-height:1.7;">
-                <div>📅 <strong>Team Meeting</strong> — Today, 11:00 PM</div>
-                <div>📌 <strong>Project Deadline</strong> — Tomorrow, 9:00 AM</div>
-                <div>📘 <strong>Study AI &amp; Python</strong> — Tomorrow, 7:00 PM</div>
-              </div>
-            </div>
-
-            <div class="j-box">
-              <div class="j-box-head"><span>PENDING APPROVALS</span><span>SECURITY</span></div>
-              <div class="j-approve-row">
-                <span>⚠ Run System Script</span>
-                <span><span class="tag-ok">Approve</span> <span class="tag-no">Deny</span></span>
-              </div>
-              <div class="j-approve-row">
-                <span>ⓘ Install New Skill</span>
-                <span><span class="tag-ok">Approve</span> <span class="tag-no">Deny</span></span>
-              </div>
-              <div class="j-approve-row">
-                <span>🗑 Clean 10 Temp Files</span>
-                <span><span class="tag-ok">Approve</span> <span class="tag-no">Deny</span></span>
-              </div>
-            </div>
-
-            <div class="j-box">
-              <div class="j-box-head"><span>LIVE TASK TIMELINE</span><span style="color:#34d399;">ACTIVE</span></div>
-              <div style="font-size:11px; color:#94a3b8; line-height:1.7;">
-                <div>✓ Planning task... <span style="float:right;">10:39 AM</span></div>
-                <div style="color:#22d3ee;">● Executing steps... <span style="float:right;">10:39 AM</span></div>
-                <div>✓ Verifying results... <span style="float:right;">10:39 AM</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="install" class="wrap" style="padding-top: 20px;">
-    <div class="sec-head">
-      <span class="sec-tag">Quick Setup Guide</span>
-      <h2>How to Download &amp; Install J.A.R.V.I.S AI v10.0</h2>
-      <p>Follow these simple steps to activate ARIA and all 70,000+ features on your Windows PC or iPhone.</p>
-    </div>
-
-    <div class="grid-3" style="margin-bottom: 35px;">
-      <div class="f-card">
-        <div class="step-num">1</div>
-        <h3>Download the Installer</h3>
-        <p>Click the <strong>Download for Windows (.exe)</strong> or <strong>iPhone iOS App</strong> button below. Lightweight 85 MB setup with cloud skill streaming.</p>
-      </div>
-      <div class="f-card">
-        <div class="step-num">2</div>
-        <h3>Run Setup &amp; Permissions</h3>
-        <p>Open <strong>JARVIS_v10_Setup.exe</strong>. If Windows SmartScreen appears, click <em>"More Info → Run Anyway"</em> and allow Microphone access.</p>
-      </div>
-      <div class="f-card">
-        <div class="step-num">3</div>
-        <h3>Activate ARIA &amp; 70,000+ Skills</h3>
-        <p>Launch J.A.R.V.I.S, choose your language (English, Urdu, Hindi), and say <strong>"Hey JARVIS, wake up"</strong> to control your entire system.</p>
-      </div>
-    </div>
-
-    <div class="grid-3">
-      <div class="f-card">
-        <span class="f-badge">WINDOWS 10 &amp; 11 (64-BIT)</span>
-        <h3>J.A.R.V.I.S AI Desktop v10.0</h3>
-        <p>Full 10-Agent Command Center, 3D ARIA Hologram Overlay, Coding Workspace &amp; 70,000+ skills.</p>
-        <button class="btn-solid" onclick="startDownload('Windows')">⬇ Download for Windows (Free)</button>
-      </div>
-      <div class="f-card">
-```html
-  <script>
-    (function () {
-      var canvas = document.getElementById('aiCanvas');
-      var ctx = canvas.getContext('2d');
-      var W = 620;
-      var H = 440;
-      canvas.width = W;
-      canvas.height = H;
-
-      var particles = [];
-      var time = 0;
-      var mouseX = 0;
-      var mouseY = 0;
-
-      canvas.addEventListener('mousemove', function (e) {
-        var rect = canvas.getBoundingClientRect();
-        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
-        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 16;
-      });
-
-      function buildRealisticGirlHologram() {
-        var pts = [];
-        var cx = W / 2;
-        var cy = H / 2 - 28;
-
-        for (var a = 0; a < Math.PI * 2; a += 0.03) {
-          var rx = (a > 0 && a < Math.PI) ? 46 * Math.pow(Math.abs(Math.cos(a)), 0.85) * Math.sign(Math.cos(a)) : 48 * Math.cos(a);
-          var ry = (a > 0 && a < Math.PI) ? 68 * Math.sin(a) : 56 * Math.sin(a);
-          var z = Math.sin(a) * 12;
-          pts.push({ x: cx + rx, y: cy + ry, z: z, c: '#22d3ee', s: 1.9 });
-        }
-
-        for (var fy = -50; fy <= 62; fy += 5) {
-          var maxW = 45 * Math.sqrt(Math.max(0, 1 - Math.pow(fy / 66, 2)));
-          for (var fx = -maxW; fx <= maxW; fx += 6) {
-            var depth = Math.sqrt(Math.max(0, 1 - (fx * fx) / (48 * 48) - (fy * fy) / (68 * 68))) * 25;
-            pts.push({
-              x: cx + fx,
-              y: cy + fy,
-              z: depth,
-              c: 'rgba(103, 232, 249, 0.45)',
-              s: 1.25
-            });
-          }
-        }
-
-        var eyes = [-19, 19];
-        for (var e = 0; e < eyes.length; e++) {
-          var ex = eyes[e];
-          for (var ea = 0; ea < Math.PI * 2; ea += 0.18) {
-            pts.push({
-              x: cx + ex + 8.5 * Math.cos(ea),
-              y: cy - 8 + 4.2 * Math.sin(ea),
-              z: 22,
-              c: '#34d399',
-              s: 2.0
-            });
-          }
-          pts.push({ x: cx + ex, y: cy - 8, z: 25, c: '#ffffff', s: 3.1 });
-          for (var bx = -10; bx <= 10; bx += 2) {
-            pts.push({
-              x: cx + ex + bx,
-              y: cy - 18 - Math.cos((bx / 10) * Math.PI * 0.5) * 3.5,
-              z: 21,
-              c: '#38bdf8',
-              s: 1.6
-            });
-          }
-        }
-
-        for (var ny = -6; ny <= 15; ny += 3) {
-          pts.push({ x: cx, y: cy + ny, z: 24 + (ny * 0.25), c: '#a5f3fc', s: 1.6 });
-        }
-        for (var lx = -13; lx <= 13; lx += 1.4) {
-          var upperY = cy + 30 - Math.cos((lx / 13) * Math.PI) * 2.2 + Math.abs(lx) * 0.12;
-          var lowerY = cy + 32 + Math.cos((lx / 13) * Math.PI * 0.5) * 3.5;
-          pts.push({ x: cx + lx, y: upperY, z: 23, c: '#f472b6', s: 1.8 });
-          pts.push({ x: cx + lx, y: lowerY, z: 22, c: '#ec4899', s: 1.7 });
-        }
-
-        for (var strand = 0; strand < 44; strand++) {
-          var side = strand % 2 === 0 ? -1 : 1;
-          var layer = (strand % 11) / 11;
-          for (var t = 0; t <= 1; t += 0.035) {
-            var wave = Math.sin(t * 5 + layer * 3) * 8;
-            var hx = cx + side * (44 + layer * 28 + Math.sin(t * Math.PI) * 26 + wave);
-            var hy = (cy - 58) + t * 235;
-            var hz = -12 + layer * 18;
-            pts.push({
-              x: hx,
-              y: hy,
-              z: hz,
-              c: strand % 3 === 0 ? '#818cf8' : '#38bdf8',
-              s: 1.65
-            });
-          }
-        }
-
-        for (var ca = Math.PI; ca <= Math.PI * 2; ca += 0.04) {
-          for (var cr = 49; cr <= 74; cr += 4) {
-            pts.push({
-              x: cx + cr * Math.cos(ca),
-              y: cy - 10 + cr * 0.92 * Math.sin(ca),
-              z: 8,
-              c: '#6366f1',
-              s: 1.7
-            });
-          }
-        }
-
-        for (var ny2 = 66; ny2 <= 106; ny2 += 4) {
-          pts.push({ x: cx - 17, y: cy + ny2, z: 6, c: '#22d3ee', s: 1.8 });
-          pts.push({ x: cx + 17, y: cy + ny2, z: 6, c: '#22d3ee', s: 1.8 });
-        }
-        for (var sx = -150; sx <= 150; sx += 3.2) {
-          var sy = cy + 106 + Math.pow(Math.abs(sx) / 150, 1.7) * 68;
-          pts.push({ x: cx + sx, y: sy, z: 10, c: '#06b6d4', s: 2.1 });
-          if (Math.abs(sx) < 105) {
-            pts.push({ x: cx + sx, y: sy + 16, z: 12, c: '#34d399', s: 1.4 });
-            pts.push({ x: cx + sx, y: sy + 32, z: 8, c: '#818cf8', s: 1.3 });
-          }
-        }
-
-        for (var ha = 0; ha < Math.PI * 2; ha += 0.08) {
-          pts.push({
-            x: cx + 145 * Math.cos(ha),
-            y: cy + 25 + 32 * Math.sin(ha),
-            z: Math.sin(ha) * 30,
-            c: 'rgba(34, 211, 238, 0.35)',
-            s: 1.4
-          });
-        }
-
-        return pts;
-      }
-
-      var targets = buildRealisticGirlHologram();
-
-      function initParticles() {
-        particles = [];
-        for (var i = 0; i < targets.length; i++) {
-          var t = targets[i];
-          particles.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            tx: t.x,
-            ty: t.y,
-            tz: t.z || 0,
-            c: t.c,
-            s: t.s,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-      }
-
-      window.scatterParticles = function () {
-        for (var i = 0; i < particles.length; i++) {
-          particles[i].x = Math.random() * W;
-          particles[i].y = Math.random() * H;
-        }
-      };
-
-      function animate() {
-        ctx.clearRect(0, 0, W, H);
-        time += 0.03;
-
-        var grad = ctx.createLinearGradient(0, H, 0, H - 90);
-        grad.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
-        grad.addColorStop(1, 'transparent');
-        ctx.fillStyle = grad;
-        ctx.fillRect(W / 2 - 140, H - 90, 280, 90);
-
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          var depthFactor = (p.tz + 25) / 50;
-          var targetX = p.tx + mouseX * depthFactor + Math.sin(time + p.phase) * 1.1;
-          var targetY = p.ty + mouseY * depthFactor + Math.cos(time * 0.9 + p.phase) * 1.3;
-
-          p.x += (targetX - p.x) * 0.055;
-          p.y += (targetY - p.y) * 0.055;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2);
-          ctx.fillStyle = p.c;
-          ctx.fill();
-        }
-
-        requestAnimationFrame(animate);
-      }
-
-      initParticles();
-      animate();
-    })();
-
-    function filterFeatures() {
-      var q = document.getElementById('featureSearch').value.toLowerCase();
-      var cards = document.querySelectorAll('#featuresGrid .f-card');
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].style.display = cards[i].innerText.toLowerCase().indexOf(q) > -1 ? 'block' : 'none';
-      }
-    }
-
-    var hasDownloaded = false;
-    function startDownload(platform) {
-      hasDownloaded = true;
-      alert('J.A.R.V.I.S AI v10.0 (' + platform + ' Edition) download started! Follow the 3 installation steps on this page.');
-    }
-
-    var exitShown = false;
-    document.addEventListener('mouseleave', function (e) {
-      if (e.clientY <= 5 && !hasDownloaded && !exitShown) {
-        exitShown = true;
-        document.getElementById('exitModal').style.display = 'flex';
-      }
-    });
-
-    function closeExitModal() {
-      document.getElementById('exitModal').style.display = 'none';
-    }
-  </script>
-</body>
-</html>
+    .j-box { background: rgba(10, 19, 34, 0.9); border: 1px solid #1b314d; border-radius: 10px; padding: 12px; }
+    .j-box-head { display: flex; justify-content: space-between; font-size: 10.5px; color: #38bdf8; letter-spacing: 1px; margin-bottom: 8px; font-weight: 700; }
+    .j-agent-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(30, 41, 59, 0.5); font-size: 11px; }
+    .j-core-display { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid #1b314d; border-radius: 10px; padding: 14px; background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 70%); }
+    .j-avatar-ring { width: 125px; height: 125px; border-radius: 50%; border: 3px solid #22d3ee; box-shadow: 0 0 28px rgba(34, 211, 238, 0.5), inset 0 0 20px rgba(34, 211, 238, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .j-prompt-bar { width: 100%; background: #07101f; border: 1px solid #22d3ee; border-radius: 999px; padding: 6px 12px; color: #94a3b8; font-size: 11px; text-align: left; margin-top: 8px; }
+    .j-quick-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; text-align: center; }
+    .j-qbtn { background: #0b1629; border: 1px solid #1e3a5f; border-radius: 8px; padding: 7px 4px; font-size: 10px; color: #38bdf8; }
+    .j-right { background: #070d18; border-left: 1px solid #16243b; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .j-approve-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #16243b; font-size: 11px; }
+    .tag-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 1px 6px; border-radius: 4px; font-size: 10px; }
+    .tag-no { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; padding: 1px 6px; border-radius: 4px; font-size: 10px; }
+    .step-num { width: 34px; height: 34px; border-radius: 50%; background: #22d3ee; color: #020617; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .faq-item { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(34, 211, 238, 0.2); border-radius: 16px; padding: 20px 24px; margin-bottom: 14px; }
