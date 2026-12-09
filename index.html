@@ -1,86 +1,367 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J.A.R.V.I.S AI v10.0 — 70,000+ Features Virtual AI Assistant</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: #020617;
-      color: #f8fafc;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-image: radial-gradient(rgba(34, 211, 238, 0.15) 1px, transparent 1px), linear-gradient(to bottom, #020617, #040c1e, #020617);
-      background-size: 28px 28px, 100% 100%;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-    header { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(2, 6, 23, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(34, 211, 238, 0.25); }
-    .nav-wrap { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 3px; color: #fff; text-decoration: none; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 12px #22d3ee; }
-    .nav-links { display: flex; gap: 22px; }
-    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 500; }
-    .nav-links a:hover { color: #22d3ee; }
-    .nav-actions { display: flex; gap: 10px; }
-    .btn-ghost { padding: 8px 16px; border-radius: 999px; border: 1px solid #334155; color: #e2e8f0; text-decoration: none; font-size: 13px; background: transparent; cursor: pointer; }
-    .btn-solid { padding: 9px 20px; border-radius: 999px; background: linear-gradient(90deg, #ffffff, #cffafe); color: #020617; font-weight: 700; text-decoration: none; font-size: 13px; border: none; cursor: pointer; box-shadow: 0 0 20px rgba(34, 211, 238, 0.35); }
-    .hero { min-height: 100vh; padding: 100px 24px 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(34, 211, 238, 0.4); font-size: 11px; letter-spacing: 2px; color: #67e8f9; margin-bottom: 14px; }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
-    .stage { position: relative; width: 100%; max-width: 620px; height: 430px; margin: 0 auto 18px; border-radius: 26px; background: radial-gradient(circle at 50% 42%, rgba(14, 116, 144, 0.28), rgba(2, 6, 23, 0.95) 72%); border: 1px solid rgba(34, 211, 238, 0.4); box-shadow: 0 0 55px rgba(6, 182, 212, 0.25); overflow: hidden; }
-    #aiCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
-    .stage-hud { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: rgba(2, 6, 23, 0.92); border: 1px solid rgba(34, 211, 238, 0.45); padding: 6px 16px; border-radius: 999px; font-size: 11px; letter-spacing: 1.5px; color: #67e8f9; white-space: nowrap; }
-    .morph-btn { background: rgba(34, 211, 238, 0.22); border: 1px solid #22d3ee; color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 10px; cursor: pointer; }
-    .hero h1 { font-size: 46px; font-weight: 800; max-width: 880px; line-height: 1.15; }
-    .grad { background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-sub { margin-top: 14px; color: #94a3b8; max-width: 680px; font-size: 16.5px; }
-    .cta-box { margin-top: 24px; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; padding: 12px 24px; border-radius: 999px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(34, 211, 238, 0.35); }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
-    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 45px; }
-    .sec-tag { color: #22d3ee; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
-    .sec-head h2 { font-size: 36px; font-weight: 800; margin-top: 8px; }
-    .sec-head p { color: #94a3b8; margin-top: 10px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 45px; }
-    .stat-card { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(34, 211, 238, 0.25); border-radius: 18px; padding: 24px; text-align: center; }
-    .stat-val { font-size: 34px; font-weight: 800; color: #22d3ee; }
-    .stat-lbl { font-size: 13px; color: #94a3b8; margin-top: 4px; }
-    .filter-bar { display: flex; justify-content: center; margin-bottom: 32px; }
-    .search-input { width: 100%; max-width: 480px; padding: 13px 22px; border-radius: 999px; background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(34, 211, 238, 0.45); color: #fff; font-size: 14px; outline: none; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
-    .f-card { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(34, 211, 238, 0.22); border-radius: 20px; padding: 24px; }
-    .f-badge { display: inline-block; font-size: 11px; letter-spacing: 1.5px; color: #22d3ee; background: rgba(34, 211, 238, 0.12); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 700; }
-    .f-card h3 { font-size: 19px; margin-bottom: 8px; color: #fff; }
-    .f-card p { font-size: 14px; color: #94a3b8; margin-bottom: 12px; }
-    .f-list { list-style: none; font-size: 13px; color: #cbd5e1; }
-    .f-list li { padding: 5px 0; border-top: 1px solid rgba(51, 65, 85, 0.45); }
-    .jarvis-app { background: #060b14; border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 18px; box-shadow: 0 0 50px rgba(6, 182, 212, 0.22); overflow: hidden; margin-top: 25px; font-size: 12px; }
-    .j-topbar { background: #08101e; border-bottom: 1px solid #16243b; padding: 10px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .j-title { font-weight: 800; letter-spacing: 2px; color: #38bdf8; font-size: 14px; }
-    .j-sub { font-size: 10px; color: #64748b; letter-spacing: 1.5px; }
-    .j-modes { color: #38bdf8; letter-spacing: 2px; font-size: 11px; font-weight: 700; }
-    .j-body { display: grid; grid-template-columns: 205px 1fr 270px; min-height: 540px; }
-    .j-sidebar { background: #070d18; border-right: 1px solid #16243b; padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; }
-    .j-menu-item { padding: 6px 10px; border-radius: 6px; color: #94a3b8; font-size: 11.5px; margin-bottom: 2px; }
-    .j-menu-item.active { background: rgba(34, 211, 238, 0.14); color: #22d3ee; border-left: 2px solid #22d3ee; font-weight: 700; }
-    .j-main { padding: 14px; display: flex; flex-direction: column; gap: 12px; background: radial-gradient(circle at center, #0a1628 0%, #060b14 100%); }
-    .j-status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .j-stat-box { background: rgba(12, 22, 38, 0.9); border: 1px solid #1b314d; border-radius: 8px; padding: 8px 10px; }
-    .j-stat-box small { display: block; font-size: 9.5px; color: #64748b; letter-spacing: 1px; }
-    .j-stat-box strong { font-size: 13px; color: #e2e8f0; }
-    .j-center-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; flex: 1; }
-    .j-box { background: rgba(10, 19, 34, 0.9); border: 1px solid #1b314d; border-radius: 10px; padding: 12px; }
-    .j-box-head { display: flex; justify-content: space-between; font-size: 10.5px; color: #38bdf8; letter-spacing: 1px; margin-bottom: 8px; font-weight: 700; }
-    .j-agent-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(30, 41, 59, 0.5); font-size: 11px; }
-    .j-core-display { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid #1b314d; border-radius: 10px; padding: 14px; background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 70%); }
-    .j-avatar-ring { width: 125px; height: 125px; border-radius: 50%; border: 3px solid #22d3ee; box-shadow: 0 0 28px rgba(34, 211, 238, 0.5), inset 0 0 20px rgba(34, 211, 238, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 10px; }
-    .j-prompt-bar { width: 100%; background: #07101f; border: 1px solid #22d3ee; border-radius: 999px; padding: 6px 12px; color: #94a3b8; font-size: 11px; text-align: left; margin-top: 8px; }
-    .j-quick-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; text-align: center; }
-    .j-qbtn { background: #0b1629; border: 1px solid #1e3a5f; border-radius: 8px; padding: 7px 4px; font-size: 10px; color: #38bdf8; }
-    .j-right { background: #070d18; border-left: 1px solid #16243b; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .j-approve-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #16243b; font-size: 11px; }
-    .tag-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 1px 6px; border-radius: 4px; font-size: 10px; }
-    .tag-no { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; padding: 1px 6px; border-radius: 4px; font-size: 10px; }
-    .step-num { width: 34px; height: 34px; border-radius: 50%; background: #22d3ee; color: #020617; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
-    .faq-item { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(34, 211, 238, 0.2); border-radius: 16px; padding: 20px 24px; margin-bottom: 14px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050711">
+<title>J.A.R.V.I.S LIGER V100 | Virtual AI Assistant</title>
+<meta name="description" content="Explore J.A.R.V.I.S LIGER V100 — a Windows AI assistant concept featuring voice, system tools, multi-model routing, memory, diagnostics, approval gates and a futuristic command center.">
+<meta property="og:title" content="J.A.R.V.I.S LIGER V100 — AI Command Center">
+<meta property="og:description" content="A personal AI assistant for your desktop. Explore capabilities, architecture, setup and the V100 download.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap');
+:root{--bg:#050711;--bg2:#080d1a;--glass:rgba(13,23,43,.72);--glass2:rgba(18,32,56,.88);--line:rgba(133,205,255,.16);--cyan:#67e8f9;--blue:#38bdf8;--mint:#5eead4;--violet:#a78bfa;--white:#eff8ff;--muted:#9baec5;--red:#fb7185;--gold:#fcd34d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.7;overflow-x:hidden}
+a{color:var(--cyan)}button{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,.2),transparent 42%),radial-gradient(ellipse at 0% 65%,rgba(45,212,191,.09),transparent 35%),radial-gradient(ellipse at 100% 55%,rgba(139,92,246,.12),transparent 40%)}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.08;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.06) 4px)}
+header{position:sticky;top:0;z-index:50;background:rgba(5,7,17,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+nav{max-width:1240px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;font-weight:900;letter-spacing:1.4px;font-family:Orbitron,Inter,sans-serif;font-size:.92rem}
+.logo-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--cyan);border-radius:10px;color:var(--cyan);box-shadow:0 0 25px rgba(56,189,248,.22);font-size:.8rem}
+.navlinks{display:flex;gap:21px}.navlinks a{text-decoration:none;color:#b8c8db;font-size:.82rem}.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 23px;border:1px solid transparent;transition:.25s;cursor:pointer}
+.btn-main{color:#04111b;background:linear-gradient(110deg,#a5f3fc,#5eead4);box-shadow:0 0 28px rgba(94,234,212,.2)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 0 42px rgba(94,234,212,.42)}
+.btn-glass{color:white;background:rgba(255,255,255,.045);border-color:var(--line)}.btn-glass:hover{border-color:var(--cyan);background:rgba(56,189,248,.1)}
+.hero{max-width:1180px;margin:auto;padding:66px 22px 84px;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(103,232,249,.25);border-radius:999px;padding:7px 14px;background:rgba(34,211,238,.06);color:#b8f6ff;font-size:.73rem;letter-spacing:1.7px;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 1.6s infinite}
+.holo{height:280px;width:280px;margin:24px auto 12px;position:relative;display:grid;place-items:center}
+.halo{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.3),rgba(94,234,212,.06) 50%,transparent 72%);filter:blur(18px);animation:breathe 4s ease-in-out infinite alternate}
+.ring{position:absolute;border:1px solid rgba(103,232,249,.45);border-radius:50%;width:238px;height:238px;transform:rotateX(67deg);animation:spin 12s linear infinite}
+.ring.r2{width:200px;height:250px;transform:rotateY(65deg);border-color:rgba(94,234,212,.42);animation:spin 9s linear infinite reverse}
+.ring.r3{width:260px;height:160px;transform:rotateX(18deg) rotateY(50deg);border-style:dashed;animation:spin 20s linear infinite}
+.core{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 25%,#1c526e,#0b1b2c 58%,#050711);border:1px solid rgba(103,232,249,.6);box-shadow:inset 0 0 35px rgba(56,189,248,.2),0 0 45px rgba(56,189,248,.25);display:grid;place-items:center}
+.core:before{content:"J";font-family:Orbitron,sans-serif;font-weight:900;font-size:3.5rem;color:#b8f6ff;text-shadow:0 0 18px #38bdf8}
+.hero h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1.02;letter-spacing:-.06em;margin:18px 0}
+.grad{background:linear-gradient(100deg,#f0fdff 4%,#67e8f9 40%,#5eead4 72%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:790px;margin:0 auto 28px;color:#b6c7da;font-size:1.12rem}
+.cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.hero-badges{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:25px}.hero-badges span{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.025)}
+.wrap{max-width:1200px;margin:auto;padding:78px 22px;position:relative;z-index:1}
+.eyebrow{text-align:center;color:var(--cyan);font-size:.72rem;letter-spacing:3px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+h2{text-align:center;font-size:clamp(1.9rem,4vw,3.25rem);line-height:1.15;letter-spacing:-.045em;margin-bottom:15px}
+.lead{max-width:770px;text-align:center;color:var(--muted);margin:0 auto 42px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:22px}
+.card{padding:25px;transition:transform .25s,border-color .25s,background .25s}.card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.4);background:var(--glass2)}
+.ico{font-size:1.55rem}.card h3{font-size:1.06rem;margin:11px 0 7px}.card p{font-size:.89rem;color:var(--muted)}
+.stats{max-width:1100px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:23px 14px;text-align:center}.stat strong{display:block;font-family:Orbitron,sans-serif;color:var(--cyan);font-size:1.6rem}.stat span{font-size:.79rem;color:var(--muted)}
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.feature-panel{padding:29px}.feature-panel h3{font-size:1.25rem;margin-bottom:10px}.feature-panel p,.feature-panel li{color:var(--muted);font-size:.9rem}.feature-panel ul{padding-left:19px;margin-top:12px}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:940px;margin:auto}
+.pillar{display:flex;gap:15px;padding:18px 20px}.n{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:.9rem}.pillar h3{font-size:.94rem;margin-bottom:4px}.pillar p{color:var(--muted);font-size:.83rem}
+.timeline{max-width:900px;margin:auto;display:grid;gap:14px}.step{display:grid;grid-template-columns:58px 1fr;gap:17px;padding:23px}.stepnum{height:46px;width:46px;border-radius:14px;display:grid;place-items:center;background:rgba(56,189,248,.12);border:1px solid rgba(103,232,249,.24);color:var(--cyan);font-family:Orbitron,sans-serif;font-weight:800}.step h3{font-size:1rem;margin-bottom:5px}.step p{color:var(--muted);font-size:.89rem}.step ul{padding-left:20px;color:var(--muted);font-size:.88rem}
+.note{max-width:900px;margin:18px auto 0;padding:17px 20px;border:1px solid rgba(252,211,77,.22);background:rgba(252,211,77,.045);border-radius:15px;color:#d8c99c;font-size:.83rem}
+.terminal{background:#040914;border:1px solid rgba(103,232,249,.25);border-radius:20px;padding:25px;font: .9rem/1.8 Consolas,monospace;color:#8cf6d1;min-height:170px;white-space:pre-wrap;box-shadow:0 0 35px rgba(56,189,248,.08)}
+.demo-btn{background:rgba(56,189,248,.07);color:#b9f5ff;border:1px solid var(--line);padding:9px 14px;border-radius:12px;font:700 .82rem Consolas,monospace;cursor:pointer}.demo-btn:hover{border-color:var(--cyan)}
+.demo-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.downloadbox{max-width:900px;margin:auto;text-align:center;padding:40px;border-color:rgba(103,232,249,.28);box-shadow:0 0 65px rgba(56,189,248,.09)}
+.downloadbox p{color:var(--muted);max-width:680px;margin:14px auto 24px}
+.faq{max-width:900px;margin:auto}.faq details{padding:19px 22px;margin-bottom:12px;cursor:pointer}.faq summary{font-weight:750}.faq p{color:var(--muted);font-size:.9rem;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:40px 22px 105px;text-align:center;color:var(--muted);font-size:.83rem}
+.bottom{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 20px);width:max-content;padding:9px 12px 9px 17px;background:rgba(5,7,17,.88);backdrop-filter:blur(18px);border:1px solid rgba(103,232,249,.3);border-radius:999px;box-shadow:0 12px 45px #0009}.bottom b{font-size:.8rem}.bottom .btn{padding:9px 15px;font-size:.78rem}
+#toast{display:none;margin-top:14px;color:#a7f3d0;font-size:.82rem}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{from{transform:scale(.9);opacity:.65}to{transform:scale(1.08);opacity:1}}@keyframes pulse{50%{opacity:.35}}
+@media(max-width:950px){.navlinks{display:none}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.hero{padding-top:42px}.holo{height:235px;width:235px}.ring{width:200px;height:200px}.ring.r2{height:210px;width:170px}.ring.r3{width:220px;height:135px}.core{width:125px;height:125px}.core:before{font-size:3rem}.grid,.grid2,.feature-row,.pillars{grid-template-columns:1fr}.wrap{padding:57px 17px}.downloadbox{padding:27px 18px}.bottom b{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Virtual assistant avatar + interactive web companion */
+.holo-girl{height:340px;width:340px;margin-top:18px}.avatar-shell{position:relative;width:220px;height:260px;z-index:2;filter:drop-shadow(0 0 20px rgba(56,189,248,.28));animation:avatarFloat 4.5s ease-in-out infinite}
+.avatar-face{position:absolute;left:57px;top:37px;width:106px;height:137px;border:1px solid #8ceeff;border-radius:48% 48% 44% 44%;background:linear-gradient(150deg,#c5faff 0%,#8fc9ed 16%,#2c567b 52%,#0c1b34 100%);box-shadow:inset 0 0 22px #a8f5ff55,0 0 25px #39d7ff55;z-index:3}
+.avatar-hair{position:absolute;left:42px;top:17px;width:135px;height:164px;border-radius:55% 55% 36% 35%;background:linear-gradient(110deg,#101c3a,#273b68 35%,#10162e 75%);border:1px solid #7cecff;z-index:2;clip-path:polygon(4% 0,92% 0,100% 60%,84% 100%,74% 62%,64% 25%,44% 44%,24% 34%,18% 100%,0 68%)}
+.eye{position:absolute;top:61px;width:22px;height:8px;background:#9effff;border-radius:100%;box-shadow:0 0 12px #65eaff;animation:eyePulse 3s infinite}.eye-l{left:22px}.eye-r{right:22px}.nose{position:absolute;left:50px;top:72px;width:5px;height:20px;border-right:1px solid #b7f6ff66}.mouth{position:absolute;left:39px;top:103px;width:28px;height:6px;border-bottom:2px solid #a8faff;border-radius:50%}.ear{position:absolute;top:58px;width:10px;height:28px;border:1px solid #7beeff;background:#244e71}.ear-l{left:-7px;border-radius:8px 0 0 8px}.ear-r{right:-7px;border-radius:0 8px 8px 0}.avatar-neck{position:absolute;left:91px;top:160px;width:40px;height:39px;background:linear-gradient(#3d7ca0,#112a48);border:1px solid #83efff}.avatar-shoulders{position:absolute;left:18px;top:185px;width:185px;height:78px;border:1px solid #80efff;border-radius:80% 80% 18% 18%;background:linear-gradient(120deg,#142c52,#4e8ab2 40%,#10233f 80%);clip-path:polygon(35% 0,65% 0,100% 35%,92% 100%,8% 100%,0 35%);box-shadow:inset 0 0 22px #8af4ff55}.avatar-glow{position:absolute;left:35px;top:35px;width:150px;height:160px;border-radius:50%;background:#3ee8ff16;filter:blur(12px)}.avatar-label{position:absolute;bottom:-2px;left:0;right:0;color:#a8faff;font:700 10px Orbitron,sans-serif;letter-spacing:3px;text-shadow:0 0 14px #38bdf8}.assistant-console{max-width:920px;margin:35px auto 0;padding:26px;display:grid;grid-template-columns:210px 1fr;gap:22px}.assistant-status{padding:18px;border:1px solid var(--line);border-radius:17px;background:#071324}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 12px #5eead4;margin-right:8px}.assistant-chat{display:flex;flex-direction:column;gap:12px}.chat-log{min-height:150px;max-height:280px;overflow:auto;padding:15px;background:#030813;border:1px solid var(--line);border-radius:15px;font-size:.88rem}.chat-line{margin:0 0 10px;color:#c6d7e8}.chat-line b{color:var(--cyan)}.chat-form{display:flex;gap:9px}.chat-form input{flex:1;min-width:0;background:#071324;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;font:inherit}.future-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.future-category{padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(13,23,43,.72)}.future-category b{display:block;color:#c4f8ff;font-size:.9rem}.future-category span{color:var(--muted);font-size:.78rem}.roadmap-callout{max-width:1000px;margin:30px auto;padding:30px;text-align:center;border:1px solid rgba(103,232,249,.25);border-radius:24px;background:linear-gradient(120deg,#0b2035aa,#17132aaa)}.roadmap-callout strong{font:900 clamp(2rem,5vw,3.7rem) Orbitron,sans-serif;color:var(--cyan);text-shadow:0 0 25px #38bdf855}.roadmap-callout p{color:var(--muted);max-width:760px;margin:10px auto}.roadmap-search{max-width:580px;margin:20px auto;display:flex;gap:10px}.roadmap-search input{flex:1;min-width:0;padding:12px 15px;background:#071324;color:white;border:1px solid var(--line);border-radius:12px}.roadmap-result{min-height:35px;color:#b8f6ff;font-size:.85rem;text-align:center}.exit-modal{display:none;position:fixed;inset:0;background:#020611d9;z-index:100;align-items:center;justify-content:center;padding:20px}.exit-modal.show{display:flex}.exit-card{max-width:520px;padding:30px;text-align:center}.exit-card p{color:var(--muted);margin:12px 0 20px}.exit-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes eyePulse{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.2)}}
+@media(max-width:750px){.assistant-console{grid-template-columns:1fr}.future-categories{grid-template-columns:repeat(2,1fr)}.holo-girl{height:300px;width:300px}.avatar-shell{transform:scale(.9)}.chat-form{flex-wrap:wrap}.chat-form input{width:100%;flex-basis:100%}}
+
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="ambient"></div><div class="scanlines"></div>
+<header><nav>
+<a class="logo" href="#top"><span class="logo-icon">JL</span> J.A.R.V.I.S <span style="color:var(--cyan)">LIGER</span></a>
+<div class="navlinks"><a href="#assistant">Virtual Assistant</a><a href="#overview">Overview</a><a href="#features">Features</a><a href="#future">70K+ Roadmap</a><a href="#architecture">V100 Core</a><a href="#security">Security</a><a href="#setup">Install</a><a href="#faq">FAQ</a></div>
+<a class="btn btn-glass" href="#download">Get V100 ↗</a>
+</nav></header>
+<main id="top">
+<section class="hero">
+<div class="tag"><span class="pulse"></span> PERSONAL AI · WINDOWS COMMAND CENTER · V100</div>
+<div class="holo holo-girl" aria-label="Animated futuristic virtual AI assistant avatar"><div class="halo"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="avatar-shell"><div class="avatar-hair"></div><div class="avatar-face"><span class="eye eye-l"></span><span class="eye eye-r"></span><span class="nose"></span><span class="mouth"></span><span class="ear ear-l"></span><span class="ear ear-r"></span></div><div class="avatar-neck"></div><div class="avatar-shoulders"></div><div class="avatar-glow"></div></div><div class="avatar-label">NOVA · VIRTUAL AI</div></div>
+<h1>Meet your virtual AI.<br><span class="grad">A smarter desktop companion.</span></h1>
+<p class="hero-copy">J.A.R.V.I.S LIGER is a futuristic Windows AI assistant concept with a virtual holographic companion, voice and text interaction, desktop workflows, intelligent task routing, system awareness, memory and approval-first automation.</p>
+<div class="cta"><a class="btn btn-main" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/Jarvis_AI_Assistant_Tayyab_Liger.exe" download>⬇ Download J.A.R.V.I.S V100</a><a class="btn btn-glass" href="#setup">Read Full Setup Guide ↓</a></div>
+<div class="hero-badges"><span>Windows 10 / 11 · 64-bit intended</span><span>Voice + Text interaction</span><span>AI routing architecture</span><span>Approval-first security design</span><span>70,000+ roadmap ideas & feature variations</span></div>
+</section><div class="stats">
+<div class="stat glass"><strong>V100</strong><span>Master Architecture</span></div><div class="stat glass"><strong>V101</strong><span>Zero-Trust Safeguards Blueprint</span></div><div class="stat glass"><strong>86</strong><span>Core Modules described by project</span></div><div class="stat glass"><strong>10 + 5</strong><span>Reliability pillars & security safeguards</span></div>
+</div>
+
+<section class="wrap" id="overview">
+<div class="eyebrow">A desktop assistant with a bigger vision</div><h2>Not just a chat window.<br><span class="grad">An AI workflow companion.</span></h2>
+<p class="lead">The project description outlines a desktop-first assistant that can understand requests, plan work, call tools, show results, and place approval boundaries around sensitive operations. The website is a product showcase; listed features should be checked against the exact installed build.</p>
+<div class="grid">
+<article class="card glass"><div class="ico">🎙️</div><h3>Natural Voice & Chat</h3><p>Talk to the assistant or type commands in a conversational way. The original page describes English, Urdu and Hindi voice interaction; supported voices and languages depend on the app configuration.</p></article>
+<article class="card glass"><div class="ico">🖥️</div><h3>Desktop & System Tools</h3><p>Project capabilities describe PC-oriented actions, system information, application workflows and authorized desktop control. Sensitive system changes should always require clear confirmation.</p></article>
+<article class="card glass"><div class="ico">👁️</div><h3>Screen Context & Vision</h3><p>Screen-awareness concepts can help J.A.R.V.I.S understand the active window or on-screen work. Capture should be visible, user-controlled and limited to permitted content.</p></article>
+<article class="card glass"><div class="ico">🧠</div><h3>Long-Term Project Context</h3><p>V100 architecture proposes persistent context for projects, preferences and prior decisions, with memory inspection and privacy controls.</p></article>
+<article class="card glass"><div class="ico">🔀</div><h3>Multi-Model AI Router</h3><p>Choose a cloud model, local model or deterministic tool path depending on task complexity, connectivity, privacy and availability.</p></article>
+<article class="card glass"><div class="ico">🧰</div><h3>Tool & Workflow Orchestration</h3><p>Bring multiple assistant modules into a controlled workflow, with dependency checks, task state, logs and clear result summaries.</p></article>
+<article class="card glass"><div class="ico">💻</div><h3>Developer Assistant</h3><p>Code drafting, diagnostics, test generation and improvement proposals are part of the project's described developer-oriented direction.</p></article>
+<article class="card glass"><div class="ico">📱</div><h3>Mobile Companion Direction</h3><p>The project description mentions phone-to-PC/LAN companion concepts. Remote access must remain paired, authenticated and deliberately enabled.</p></article>
+<article class="card glass"><div class="ico">📊</div><h3>Command Center HUD</h3><p>A dashboard can surface assistant state, tool activity, system telemetry, pending approvals, diagnostic results and update information.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="features">
+<div class="eyebrow">Capability map</div><h2>One assistant. <span class="grad">Many kinds of work.</span></h2><p class="lead">A long-form look at the capability areas described across the supplied project page and V100/V101 architecture notes.</p>
+<div class="feature-row">
+<div class="feature-panel glass"><h3>🧭 Planning & execution</h3><p>Turn a natural-language request into a structured plan before tool execution.</p><ul><li>Intent and parameter validation</li><li>Task breakdown and dependency order</li><li>Pre-flight checks and dry-run preview</li><li>Approval prompts for high-impact steps</li><li>Progress reporting and completion summary</li><li>Safe stop, pause and resume concepts</li></ul></div>
+<div class="feature-panel glass"><h3>🛠️ Reliability & recovery</h3><p>Make failures observable and recovery deliberate rather than blindly repeating commands.</p><ul><li>Structured error capture and diagnostics</li><li>Safe retry policy for read-only operations</li><li>Fallback tool/model routing</li><li>Recovery proposals with clear scope</li><li>Restore/rollback only after user approval</li><li>Regression checks after changes</li></ul></div>
+<div class="feature-panel glass"><h3>🧠 Memory & knowledge</h3><p>Maintain useful context while giving the user control over what is stored.</p><ul><li>Project notes and prior decisions</li><li>Searchable conversation context</li><li>Local document indexing concept</li><li>Source-aware retrieval for documents</li><li>Secret redaction before storage</li><li>Inspect, export, correct and delete controls</li></ul></div>
+<div class="feature-panel glass"><h3>🌐 Connectivity & AI routing</h3><p>Use a model or tool path that fits the request and the system's current state.</p><ul><li>Cloud model integration as configured</li><li>Local Ollama/offline engine concept</li><li>Deterministic OS tool router</li><li>Connectivity and availability checks</li><li>Privacy-aware routing preferences</li><li>Fallback when a service is unavailable</li></ul></div>
+<div class="feature-panel glass"><h3>🖥️ Desktop awareness</h3><p>Make desktop context helpful without turning monitoring into invisible surveillance.</p><ul><li>CPU, RAM, battery and network snapshots</li><li>Authorized active-window context</li><li>App and workflow status panels</li><li>Visible screen-capture controls</li><li>Privacy indicator and quick disable</li><li>Read-only diagnostics mode</li></ul></div>
+<div class="feature-panel glass"><h3>👨‍💻 Engineering & self-improvement</h3><p>Assist development with reviewed proposals instead of uncontrolled self-modification.</p><ul><li>Module inventory and dependency graph</li><li>Syntax and import checks</li><li>Functional smoke-test runner</li><li>Sandboxed code proposal generation</li><li>Benchmark and diff review</li><li>Human approval before applying changes</li></ul></div>
+</div>
+</section>
+
+<section class="wrap" id="assistant">
+<div class="eyebrow">Virtual assistant experience</div><h2>Meet <span class="grad">NOVA</span> — J.A.R.V.I.S’ holographic AI persona.</h2><p class="lead">A stylized virtual assistant interface for the website: chat, browser voice input and spoken demo replies. This web demo is separate from the Windows app and does not execute PC commands or connect to its private modules.</p>
+<div class="assistant-console glass">
+<div class="assistant-status">
+<div style="font:700 1rem Orbitron,sans-serif;color:var(--cyan)">NOVA / ONLINE</div>
+<p style="color:var(--muted);font-size:.82rem;margin:12px 0">Virtual AI assistant · Website demo</p>
+<p><span class="status-dot"></span>Interface ready</p>
+<p style="color:var(--muted);font-size:.78rem;margin-top:14px">Voice input availability depends on your browser and microphone permission.</p>
+<button class="btn btn-glass" style="margin-top:14px;width:100%" onclick="startVoice()">🎙 Start voice input</button>
+</div>
+<div class="assistant-chat">
+<div class="chat-log" id="chatLog">
+<p class="chat-line"><b>NOVA:</b> Hello! I’m the virtual assistant preview. Ask me about J.A.R.V.I.S features, V100/V101 architecture or installation steps.</p>
+</div>
+<form class="chat-form" onsubmit="sendChat(event)">
+<input id="chatInput" placeholder="Ask NOVA something…" aria-label="Chat with virtual assistant">
+<button class="btn btn-main" type="submit">Send ↗</button>
+<button class="btn btn-glass" type="button" onclick="speakLast()">🔊 Speak</button>
+</form>
+</div>
+</div>
+<div class="note">Website demo only: NOVA uses scripted local responses and browser speech features. It is not a live Gemini/LLM connection, does not access your webcam or screen, and cannot control your PC.</div>
+</section>
+
+<section class="wrap" id="future">
+<div class="eyebrow">Long-term vision & feature roadmap</div><h2>Explore the <span class="grad">70,000+ future feature ideas.</span></h2><p class="lead">The project roadmap describes more than 70,000 future capabilities, feature concepts and variations across many technical and practical domains. This count represents a large idea/roadmap catalog—not 70,000 independently built, tested or currently live software functions. The website groups the vision by domain so visitors can understand the direction.</p>
+<div class="roadmap-callout glass">
+<strong>70,000+</strong>
+<h3>Future capability ideas & roadmap entries</h3>
+<p>From personal workflows and desktop intelligence to developer tooling, privacy controls, accessibility, creative tools, smart environments and advanced autonomous planning.</p>
+<div class="roadmap-search">
+<input id="roadmapSearch" placeholder="Search roadmap domains…" oninput="filterRoadmap()">
+<button class="btn btn-main" onclick="filterRoadmap()">Explore</button>
+</div>
+<div class="roadmap-result" id="roadmapResult">Browse the domain map below.</div>
+</div>
+<div class="future-categories" id="futureCategories">
+<div class="future-category"><b>01 · Personal productivity</b><span>Tasks, calendars, routines, focus, reminders</span></div>
+<div class="future-category"><b>02 · Windows & desktop</b><span>Apps, settings, system insight, workflows</span></div>
+<div class="future-category"><b>03 · Voice & conversation</b><span>Speech, language, tone, accessibility</span></div>
+<div class="future-category"><b>04 · AI planning</b><span>Goals, plans, dependencies, task execution</span></div>
+<div class="future-category"><b>05 · Memory & knowledge</b><span>Context, search, notes, document recall</span></div>
+<div class="future-category"><b>06 · Developer workspace</b><span>Code, tests, debugging, reviewed proposals</span></div>
+<div class="future-category"><b>07 · Security & privacy</b><span>Approvals, audit, redaction, safe modes</span></div>
+<div class="future-category"><b>08 · Local & cloud AI</b><span>Model routing, offline fallback, provider checks</span></div>
+<div class="future-category"><b>09 · Research & browser</b><span>Web research, summarization, source tracking</span></div>
+<div class="future-category"><b>10 · File intelligence</b><span>Search, organize, extract, compare documents</span></div>
+<div class="future-category"><b>11 · Creative studio</b><span>Writing, visuals, presentations, ideation</span></div>
+<div class="future-category"><b>12 · Communication</b><span>Drafts, contacts, messaging workflows</span></div>
+<div class="future-category"><b>13 · System diagnostics</b><span>Health checks, telemetry, troubleshooting</span></div>
+<div class="future-category"><b>14 · Automation hub</b><span>Reusable routines, triggers, workflow chains</span></div>
+<div class="future-category"><b>15 · Mobile companion</b><span>Pairing, remote status, authenticated access</span></div>
+<div class="future-category"><b>16 · Smart environment</b><span>Permissioned IoT, device status, home routines</span></div>
+<div class="future-category"><b>17 · Learning & coaching</b><span>Study plans, explainers, practice, feedback</span></div>
+<div class="future-category"><b>18 · Accessibility</b><span>Assistive interaction, captions, adaptive UI</span></div>
+<div class="future-category"><b>19 · Business & operations</b><span>Inventory, reports, workflows, analytics</span></div>
+<div class="future-category"><b>20 · Future agent systems</b><span>Multi-agent coordination, simulation, governance</span></div>
+</div>
+<div class="note">Roadmap entries are concepts for future development. Feature availability, reliability and security depend on actual implementation, integration and testing in each release.</div>
+</section>
+
+<section class="wrap" id="architecture">
+<div class="eyebrow">V100 master reliability core</div><h2>10 pillars for a <span class="grad">governed AI core.</span></h2><p class="lead">These are the ten architecture pillars supplied for the V100 plan. Their actual implementation status should be verified against code and tests, not assumed from the blueprint alone.</p>
+<div class="pillars">
+<div class="pillar glass"><span class="n">01</span><div><h3>AI Reliability Guard</h3><p>Intent confidence, parameter validation and destructive-command blocking before execution.</p></div></div>
+<div class="pillar glass"><span class="n">02</span><div><h3>Long-Term Context Memory</h3><p>SQLite persistent context for projects, prior decisions and conversation recall.</p></div></div>
+<div class="pillar glass"><span class="n">03</span><div><h3>Autonomous Planner + Approval Gate</h3><p>Dependency-aware multi-step planning with explicit approval for high-risk actions.</p></div></div>
+<div class="pillar glass"><span class="n">04</span><div><h3>Self-Healing Failure Recovery</h3><p>Safe retry, root-cause diagnostics, fallback routing and approval-controlled restore.</p></div></div>
+<div class="pillar glass"><span class="n">05</span><div><h3>Multi-Model Smart Router</h3><p>Cloud, local/offline and deterministic OS routing based on task and availability.</p></div></div>
+<div class="pillar glass"><span class="n">06</span><div><h3>Real-Time System Awareness</h3><p>CPU, RAM, battery, network and authorized active-window telemetry snapshots.</p></div></div>
+<div class="pillar glass"><span class="n">07</span><div><h3>LAN Auth & Security Vault</h3><p>Pairing, expiring authentication, session controls, rate limiting and lockdown.</p></div></div>
+<div class="pillar glass"><span class="n">08</span><div><h3>86-Module Dependency Graph</h3><p>Compatibility inventory, dependency mapping and broken-import detection.</p></div></div>
+<div class="pillar glass"><span class="n">09</span><div><h3>Automated Test & Regression Suite</h3><p>Syntax, import and functional smoke-test runner for supported modules.</p></div></div>
+<div class="pillar glass"><span class="n">10</span><div><h3>Safe Self-Improvement Proposals</h3><p>Sandboxed proposals and benchmarks; no direct overwrite without user approval.</p></div></div>
+</div>
+</section><section class="wrap" id="security">
+<div class="eyebrow">V101 zero-trust safeguards</div><h2>Autonomy with <span class="grad">hard safety boundaries.</span></h2><p class="lead">The five safeguards below are based on the V101 overview you provided. They describe intended controls; security strength requires code review and testing.</p>
+<div class="grid">
+<article class="card glass"><div class="ico">🛡️</div><h3>Permission Firewall</h3><p>High-risk operations such as delete, restore, send, shutdown or registry changes should be intercepted at the core and require action-bound approval tokens.</p></article>
+<article class="card glass"><div class="ico">🧯</div><h3>Recovery Isolation</h3><p>Automatic retries are limited to read-only or reversible actions. Backup restore and state rollback require explicit approval.</p></article>
+<article class="card glass"><div class="ico">🔐</div><h3>Memory Privacy & Control</h3><p>Patterns for API keys, PINs and passwords are redacted before memory storage, with user-facing inspect, export, correct and delete commands.</p></article>
+<article class="card glass"><div class="ico">📡</div><h3>LAN Zero-Trust</h3><p>Mobile/LAN access blueprint includes 15-minute HMAC tokens, device pairing, a 20 requests/minute rate limit and localhost-only lockdown option.</p></article>
+<article class="card glass"><div class="ico">⛔</div><h3>Kill Switch</h3><p>A direct kill switch pauses autonomous execution, while safe mode limits the assistant to read-only diagnostics.</p></article>
+<article class="card glass"><div class="ico">📋</div><h3>Audit Trail</h3><p>Keep an understandable record of commands, validation, approvals, tool outcomes and recovery actions—without logging secrets.</p></article>
+</div>
+<div class="note">Security reminder: a PIN or approval dialog is not sufficient by itself. The core must validate token scope, expiry, one-time use, user/session identity, and the exact action/target. LAN services should remain disabled or localhost-only until their security has been reviewed.</div>
+</section>
+
+<section class="wrap" id="setup">
+<div class="eyebrow">Installation & first launch</div><h2>From download to <span class="grad">first J.A.R.V.I.S session.</span></h2><p class="lead">Follow this general Windows setup walkthrough for the supplied V100 executable. Exact prompts and screens can differ by build.</p>
+<div class="timeline">
+<div class="step glass"><div class="stepnum">01</div><div><h3>Download from the release page</h3><p>Use the official GitHub release link below. Save the file named <b>Jarvis_AI_Assistant_Tayyab_Liger.exe</b> to a folder you can find, such as Downloads.</p><ul><li>Check that the file came from the repository owner you trust.</li><li>Do not run a replacement file from an unknown mirror or message.</li></ul></div></div>
+<div class="step glass"><div class="stepnum">02</div><div><h3>Review Windows security prompts</h3><p>Before launching, scan the installer with your security software and verify the publisher/signature if one is provided. If Windows shows an unfamiliar warning, stop and verify the release rather than automatically bypassing it.</p></div></div>
+<div class="step glass"><div class="stepnum">03</div><div><h3>Run the application</h3><p>Open the downloaded EXE. If it is a portable application, it may start directly; if it uses an installer, follow the installer instructions. Use standard user permissions unless elevated access is clearly needed for a specific trusted task.</p></div></div>
+<div class="step glass"><div class="stepnum">04</div><div><h3>Complete the first-run wizard</h3><p>If the app presents a setup wizard, enter only the information needed for the features you plan to use. The project description mentions personalization, voice options, security PIN and AI provider configuration; available steps depend on the build.</p><ul><li>Choose a display name or assistant preferences.</li><li>Configure language and voice, if available.</li><li>Set a strong local security PIN if the app asks for one.</li><li>Provide an AI API key only through the app's intended secure settings—not in chat, screenshots or public files.</li></ul></div></div>
+<div class="step glass"><div class="stepnum">05</div><div><h3>Configure AI provider access</h3><p>Some AI functions may need a provider account or API key, while local/deterministic functions may work without cloud access. Read the app's provider instructions and check usage limits, privacy policies and billing before enabling a cloud service.</p></div></div>
+<div class="step glass"><div class="stepnum">06</div><div><h3>Check permissions and privacy</h3><p>Review screen capture, webcam, microphone, file access and LAN/mobile settings individually. Keep optional sensors and remote access off unless you intentionally need them. Make sure the app indicates when capture or remote sessions are active.</p></div></div>
+<div class="step glass"><div class="stepnum">07</div><div><h3>Run diagnostics before real tasks</h3><p>Use the app's test/diagnostic command if present (the V100 blueprint proposes <code>!v100 test</code>). Check module imports, provider connection, memory, permissions and logs. Treat a test as passed only when you see its actual result.</p></div></div>
+<div class="step glass"><div class="stepnum">08</div><div><h3>Start with low-risk commands</h3><p>Try simple questions, app opening, system information or a read-only workflow first. For any message sending, file deletion, shutdown, registry edit, restore or other high-impact operation, review the preview and approve only the exact action you intended.</p></div></div>
+<div class="step glass"><div class="stepnum">09</div><div><h3>Explore the command center</h3><p>Use the dashboard to inspect assistant status, pending approvals, tool activity, telemetry and diagnostic output where those panels are included in your build. Confirm that the displayed status reflects real measurements rather than demo data.</p></div></div>
+<div class="step glass"><div class="stepnum">10</div><div><h3>Keep the app secure and updated</h3><p>Download updates from the official project release. Back up important data before upgrades. Recheck permissions and test critical workflows after major changes; do not allow an AI-generated code proposal to silently replace the running core.</p></div></div>
+</div>
+<div class="note"><b>Important:</b> This is a general setup guide based on the project description, not a verified screenshot-by-screenshot walkthrough of the V100 installer. Do not share API keys, PINs, passwords or private tokens with anyone.</div>
+</section>
+
+<section class="wrap" id="demo">
+<div class="eyebrow">Interactive web showcase</div><h2>Try a <span class="grad">command-style preview.</span></h2><p class="lead">Choose a sample command to see a mock response. This terminal is a website animation only—it does not run commands on your PC or connect to your J.A.R.V.I.S installation.</p>
+<div class="demo-buttons">
+<button class="demo-btn" onclick="demo('!v100 test','[DIAGNOSTICS] Preview: syntax / import / smoke-test checks requested. Review actual test output in the installed app.')">!v100 test</button>
+<button class="demo-btn" onclick="demo('SAFE MODE','[SAFE MODE] Preview: autonomous execution paused; read-only diagnostics only.')">SAFE MODE</button>
+<button class="demo-btn" onclick="demo('!airouter','[AI ROUTER] Preview: classify task → check model availability → choose permitted route.')">!airouter</button>
+<button class="demo-btn" onclick="demo('!memory inspect','[MEMORY] Preview: inspect saved context and check for redacted sensitive values.')">!memory inspect</button>
+<button class="demo-btn" onclick="demo('!simulate risky task','[DRY RUN] Preview only. No system changes were made by this website.')">!simulate</button>
+<button class="demo-btn" onclick="demo('KILL SWITCH','[GOVERNANCE] Preview: autonomous task queue stopped; safe diagnostics mode requested.')">KILL SWITCH</button>
+</div>
+<div class="terminal" id="terminal">J.A.R.V.I.S LIGER V100 // WEBSITE DEMO
+SYSTEM: READY
+Choose a sample command above.
+WEB PREVIEW ONLY — no PC action executed.</div>
+</section>
+
+<section class="wrap" id="download">
+<div class="downloadbox glass">
+<div class="eyebrow">Official release</div>
+<h2>Ready to meet <span class="grad">your AI assistant?</span></h2>
+<p>Download J.A.R.V.I.S AI Assistant Tayyab Liger V100 from the GitHub release link supplied for this page. Verify the file and review any security prompt before installation.</p>
+<a class="btn btn-main" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/Jarvis_AI_Assistant_Tayyab_Liger.exe" download onclick="document.getElementById('toast').style.display='block'">⬇ Download Jarvis_AI_Assistant_Tayyab_Liger.exe</a>
+<div id="toast">Download link opened. Your browser may ask where to save the file.</div>
+<p style="font-size:.76rem;margin-top:17px">Source: GitHub release · V100.0</p>
+</div>
+</section>
+
+<section class="wrap" id="faq">
+<div class="eyebrow">Need to know</div><h2>Frequently asked <span class="grad">questions.</span></h2>
+<div class="faq">
+<details class="glass"><summary>What is J.A.R.V.I.S LIGER?</summary><p>A personal AI assistant project described as a Windows desktop command center with voice/chat, system tools, AI routing, memory, diagnostics and controlled automation.</p></details>
+<details class="glass"><summary>Does the website's command demo control my PC?</summary><p>No. The interactive terminal is a front-end mockup for demonstration. It doesn't connect to the desktop app, run system commands or read your files.</p></details>
+<details class="glass"><summary>Will every feature shown here work in the downloaded build?</summary><p>This page is based on the supplied HTML and V100/V101 architecture descriptions. It is not a code audit. Confirm each feature in the actual release and test it before relying on it.</p></details>
+<details class="glass"><summary>Does J.A.R.V.I.S require an API key?</summary><p>Cloud AI features may require a provider account or key. Requirements depend on which models and features are enabled. Keep keys private and use the application's intended configuration flow.</p></details>
+<details class="glass"><summary>Can I use it remotely from my phone?</summary><p>The project description mentions a phone-to-PC/LAN companion. Remote features should be enabled only after pairing and authentication are verified. Avoid exposing an unauthenticated service directly to the internet.</p></details>
+<details class="glass"><summary>What should I do if the app fails or behaves unexpectedly?</summary><p>Stop autonomous execution, switch to safe/read-only mode if available, inspect logs, and avoid retrying destructive actions. Back up important data and seek a code-level diagnosis before restoring or changing system state.</p></details>
+<details class="glass"><summary>How do I update?</summary><p>Use the app's built-in update mechanism only if it is present and verified, or download the latest release from the official GitHub repository. Back up important files before an update.</p></details>
+<details class="glass"><summary>Is it safe to approve every assistant request?</summary><p>No. Read the proposed action, target and expected result. Approve only when it matches what you asked for, especially for sending messages, deleting files, changing system settings or restoring backups.</p></details>
+</div>
+</section>
+</main>
+
+<div class="exit-modal" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+<div class="exit-card glass">
+<div class="eyebrow">Before you go</div>
+<h2 id="exitTitle">Want to try <span class="grad">J.A.R.V.I.S LIGER?</span></h2>
+<p>Get the V100 release, or keep exploring the feature roadmap. You can close this reminder and leave the website whenever you want.</p>
+<div class="exit-actions">
+<a class="btn btn-main" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/Jarvis_AI_Assistant_Tayyab_Liger.exe">Download V100</a>
+<a class="btn btn-glass" href="#future" onclick="closeExitModal()">Continue exploring</a>
+<button class="btn btn-glass" onclick="closeExitModal()">Close reminder</button>
+</div>
+</div>
+</div>
+
+<footer><b style="color:white;font-family:Orbitron,sans-serif">J.A.R.V.I.S LIGER V100</b><br>Personal AI Assistant · Command Center · Built by Tayyab Official<br><span style="font-size:.75rem">Cinematic project showcase. Capability and security statements are based on supplied project descriptions, not independent verification.</span></footer>
+
+<div class="bottom"><b>J.A.R.V.I.S LIGER · V100 RELEASE</b><a class="btn btn-main" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/Jarvis_AI_Assistant_Tayyab_Liger.exe" download>Download ↗</a></div>
+
+<script>
+const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,stars=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;stars=Array.from({length:Math.min(150,Math.floor(W/7))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,v:Math.random()*.2+.04,a:Math.random()*6.28}))}
+resize();addEventListener('resize',resize);
+function draw(){x.clearRect(0,0,W,H);for(const s of stars){s.y-=s.v;if(s.y<0)s.y=H;x.fillStyle=`rgba(175,230,255,${.18+.42*Math.abs(Math.sin(Date.now()*.0007+s.a))})`;x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()}requestAnimationFrame(draw)}draw();
+
+function demo(cmd,out){document.getElementById('terminal').textContent='J.A.R.V.I.S > '+cmd+'\\n\\n'+out+'\\n\\n[WEBSITE PREVIEW — no system action executed]'}
+
+let lastAssistantReply='Hello! Ask me about the J.A.R.V.I.S project.';
+function sendChat(e){
+e.preventDefault();
+const input=document.getElementById('chatInput');
+const q=input.value.trim();
+if(!q)return;
+addChat('YOU',q);
+input.value='';
+let a='I’m the NOVA website preview. I can explain the J.A.R.V.I.S roadmap, V100/V101 architecture, feature areas and download/setup guide.';
+const t=q.toLowerCase();
+if(t.includes('download')||t.includes('install'))a='Use the Download V100 button to open the supplied GitHub EXE release. Save it, verify the source/security prompts, then run and configure it according to the app’s actual setup wizard.';
+else if(t.includes('70')||t.includes('future')||t.includes('roadmap'))a='The project roadmap describes 70,000+ future feature ideas and variations across domains. That is a roadmap catalog, not a claim that every item is already implemented or tested.';
+else if(t.includes('security')||t.includes('v101'))a='V101’s described safeguards include a core permission firewall, isolated recovery, memory redaction and user controls, LAN pairing and expiring HMAC tokens, rate limiting, plus kill switch and read-only safe mode. Verify the actual implementation in code.';
+else if(t.includes('v100')||t.includes('architecture'))a='V100 is described as a master reliability core with intent validation, persistent context, planning and approval gates, safe recovery, model routing, telemetry, module dependency checks, tests and reviewed self-improvement proposals.';
+else if(t.includes('girl')||t.includes('visual')||t.includes('nova'))a='I’m represented here as a stylized futuristic virtual assistant avatar. This is a website interface preview, not a live desktop AI or a real person.';
+lastAssistantReply=a;
+setTimeout(()=>addChat('NOVA',a),220);
+}
+
+function addChat(who,msg){
+const log=document.getElementById('chatLog');
+const p=document.createElement('p');
+p.className='chat-line';
+const b=document.createElement('b');
+b.textContent=who+': ';
+p.appendChild(b);
+p.appendChild(document.createTextNode(msg));
+log.appendChild(p);
+log.scrollTop=log.scrollHeight;
+}
+
+function speakLast(){
+if('speechSynthesis'in window){
+speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance(lastAssistantReply));
+}else addChat('NOVA','Speech output is not supported in this browser.');
+}
+
+function startVoice(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){addChat('NOVA','Voice input is not supported in this browser. Try a supported browser or type your message.');return;}
+const r=new SR();
+r.lang='en-US';
+r.onresult=e=>{document.getElementById('chatInput').value=e.results[0][0].transcript;};
+r.onerror=()=>addChat('NOVA','Voice input did not start. Check browser microphone permission.');
+r.start();
+addChat('NOVA','Listening for a short voice prompt…');
+}
+
+function filterRoadmap(){
+const q=document.getElementById('roadmapSearch').value.toLowerCase();
+let n=0;
+document.querySelectorAll('.future-category').forEach(c=>{const ok=c.textContent.toLowerCase().includes(q);c.style.display=ok?'block':'none';if(ok)n++;});
+document.getElementById('roadmapResult').textContent=q?(n+' matching roadmap domain(s) found.'): 'Browse the domain map below.';
+}
+
+let exitShown=false;
+document.addEventListener('mouseout',e=>{if(!exitShown&&e.clientY<4){exitShown=true;document.getElementById('exitModal').classList.add('show');}});
+function closeExitModal(){document.getElementById('exitModal').classList.remove('show');}
+
+</script>
+</body>
+</html>
