@@ -12,12 +12,14 @@
       color: #f8fafc;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background-image:
-        radial-gradient(rgba(34, 211, 238, 0.15) 1px, transparent 1px),
-        linear-gradient(to bottom, #020617, #040d21, #020617);
-      background-size: 30px 30px, 100% 100%;
+        radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, #020617, #040c1e, #020617);
+      background-size: 28px 28px, 100% 100%;
       overflow-x: hidden;
       line-height: 1.6;
     }
+
+    /* NAVBAR */
     header {
       position: fixed;
       top: 0;
@@ -28,9 +30,9 @@
       border-bottom: 1px solid rgba(34, 211, 238, 0.25);
     }
     .nav-wrap {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 15px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -53,7 +55,7 @@
       box-shadow: 0 0 12px #22d3ee;
     }
     .nav-links { display: flex; gap: 22px; }
-    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 500; }
     .nav-links a:hover { color: #22d3ee; }
     .nav-actions { display: flex; gap: 10px; }
     .btn-ghost {
@@ -66,20 +68,25 @@
       background: transparent;
       cursor: pointer;
     }
+    .btn-ghost:hover { border-color: #22d3ee; color: #22d3ee; }
     .btn-solid {
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
-      background: #ffffff;
+      background: linear-gradient(90deg, #ffffff, #cffafe);
       color: #020617;
       font-weight: 700;
       text-decoration: none;
       font-size: 13px;
       border: none;
       cursor: pointer;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     }
+    .btn-solid:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(34, 211, 238, 0.6); }
+
+    /* HERO SECTION */
     .hero {
       min-height: 100vh;
-      padding: 105px 24px 60px;
+      padding: 100px 24px 70px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -93,8 +100,8 @@
       gap: 8px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.4);
       font-size: 11px;
       letter-spacing: 2px;
       color: #67e8f9;
@@ -107,30 +114,32 @@
       background: #34d399;
       box-shadow: 0 0 10px #34d399;
     }
+
+    /* 3D HOLOGRAPHIC GIRL AI STAGE */
     .stage {
       position: relative;
       width: 100%;
-      max-width: 540px;
-      height: 380px;
+      max-width: 620px;
+      height: 440px;
       margin: 0 auto 18px;
-      border-radius: 24px;
-      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.85), rgba(2, 6, 23, 0.6));
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 42%, rgba(14, 116, 144, 0.25), rgba(2, 6, 23, 0.92) 72%);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      box-shadow: 0 0 55px rgba(6, 182, 212, 0.22), inset 0 0 35px rgba(34, 211, 238, 0.12);
       overflow: hidden;
     }
-    #aiCanvas { width: 100%; height: 100%; display: block; }
+    #aiCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
     .stage-hud {
       position: absolute;
-      bottom: 12px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       gap: 10px;
       align-items: center;
       background: rgba(2, 6, 23, 0.92);
-      border: 1px solid rgba(34, 211, 238, 0.4);
-      padding: 6px 14px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 11px;
       letter-spacing: 1.5px;
@@ -138,7 +147,7 @@
       white-space: nowrap;
     }
     .morph-btn {
-      background: rgba(34, 211, 238, 0.25);
+      background: rgba(34, 211, 238, 0.22);
       border: 1px solid #22d3ee;
       color: #fff;
       padding: 3px 10px;
@@ -146,13 +155,15 @@
       font-size: 10px;
       cursor: pointer;
     }
-    .hero h1 { font-size: 44px; font-weight: 800; max-width: 850px; line-height: 1.15; }
+    .morph-btn:hover { background: #22d3ee; color: #000; }
+
+    .hero h1 { font-size: 46px; font-weight: 800; max-width: 880px; line-height: 1.15; }
     .grad {
-      background: linear-gradient(90deg, #22d3ee, #a855f7, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #818cf8, #34d399);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-sub { margin-top: 14px; color: #94a3b8; max-width: 660px; font-size: 16px; }
+    .hero-sub { margin-top: 14px; color: #94a3b8; max-width: 680px; font-size: 16.5px; }
     .cta-box {
       margin-top: 24px;
       display: inline-flex;
@@ -160,45 +171,51 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
-    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 45px; }
+
+    /* SECTIONS & CARDS */
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 85px 24px; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 48px; }
     .sec-tag { color: #22d3ee; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
     .sec-head h2 { font-size: 36px; font-weight: 800; margin-top: 8px; }
     .sec-head p { color: #94a3b8; margin-top: 10px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 45px; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 45px; }
     .stat-card {
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(34, 211, 238, 0.25);
       border-radius: 18px;
-      padding: 22px;
+      padding: 24px;
       text-align: center;
     }
-    .stat-val { font-size: 32px; font-weight: 800; color: #22d3ee; }
+    .stat-val { font-size: 34px; font-weight: 800; color: #22d3ee; }
     .stat-lbl { font-size: 13px; color: #94a3b8; margin-top: 4px; }
-    .filter-bar { display: flex; justify-content: center; margin-bottom: 30px; }
+
+    .filter-bar { display: flex; justify-content: center; margin-bottom: 32px; }
     .search-input {
       width: 100%;
-      max-width: 450px;
-      padding: 12px 20px;
+      max-width: 480px;
+      padding: 13px 22px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(34, 211, 238, 0.45);
       color: #fff;
       font-size: 14px;
       outline: none;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
     .f-card {
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(34, 211, 238, 0.22);
       border-radius: 20px;
       padding: 24px;
     }
+    .f-card:hover { border-color: #22d3ee; }
     .f-badge {
       display: inline-block;
       font-size: 11px;
@@ -214,489 +231,100 @@
     .f-card p { font-size: 14px; color: #94a3b8; margin-bottom: 12px; }
     .f-list { list-style: none; font-size: 13px; color: #cbd5e1; }
     .f-list li { padding: 5px 0; border-top: 1px solid rgba(51, 65, 85, 0.45); }
-    .hud-panel {
-      background: rgba(7, 12, 26, 0.95);
+
+    /* EXACT REPLICA OF YOUR JARVIS DESKTOP COMMAND CENTER HUD */
+    .jarvis-app {
+      background: #060b14;
       border: 1px solid rgba(34, 211, 238, 0.45);
-      box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
-      border-radius: 24px;
-      padding: 28px;
-      max-width: 1020px;
-      margin: 24px auto 0;
+      border-radius: 18px;
+      box-shadow: 0 0 50px rgba(6, 182, 212, 0.22);
+      overflow: hidden;
+      margin-top: 25px;
+      font-size: 12px;
     }
-    .hud-bar {
+    .j-topbar {
+      background: #08101e;
+      border-bottom: 1px solid #16243b;
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 12px;
-      margin-bottom: 22px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: #22d3ee;
+      align-items: center;
+      gap: 10px;
     }
-    .hud-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; align-items: center; }
-    .telemetry-box {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .j-title { font-weight: 800; letter-spacing: 2px; color: #38bdf8; font-size: 14px; }
+    .j-sub { font-size: 10px; color: #64748b; letter-spacing: 1.5px; }
+    .j-modes { color: #38bdf8; letter-spacing: 2px; font-size: 11px; font-weight: 700; }
+    .j-body {
+      display: grid;
+      grid-template-columns: 205px 1fr 270px;
+      min-height: 540px;
     }
-    .telemetry-box span { display: block; font-size: 11px; color: #64748b; text-transform: uppercase; }
-    .telemetry-box strong { color: #f1f5f9; font-size: 14px; }
-    .core-ring {
-      width: 175px;
-      height: 175px;
-      margin: 0 auto;
-      border-radius: 50%;
-      border: 4px solid #22d3ee;
-      box-shadow: 0 0 35px rgba(34, 211, 238, 0.5), inset 0 0 25px rgba(34, 211, 238, 0.35);
+    .j-sidebar {
+      background: #070d18;
+      border-right: 1px solid #16243b;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      justify-content: space-between;
     }
-    .core-ring h4 { font-size: 20px; letter-spacing: 3px; color: #fff; }
-    .core-ring p { font-size: 11px; color: #34d399; margin-top: 4px; }
-    .hud-bottom {
-      margin-top: 20px;
-      padding-top: 12px;
-      border-top: 1px solid #1e293b;
+    .j-menu-item {
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: #94a3b8;
+      font-size: 11.5px;
+      margin-bottom: 2px;
+      cursor: pointer;
+    }
+    .j-menu-item.active {
+      background: rgba(34, 211, 238, 0.14);
+      color: #22d3ee;
+      border-left: 2px solid #22d3ee;
+      font-weight: 700;
+    }
+    .j-main {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: radial-gradient(circle at center, #0a1628 0%, #060b14 100%);
+    }
+    .j-status-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .j-stat-box {
+      background: rgba(12, 22, 38, 0.9);
+      border: 1px solid #1b314d;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .j-stat-box small { display: block; font-size: 9.5px; color: #64748b; letter-spacing: 1px; }
+    .j-stat-box strong { font-size: 13px; color: #e2e8f0; }
+    .j-center-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+    .j-box {
+      background: rgba(10, 19, 34, 0.9);
+      border: 1px solid #1b314d;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .j-box-head {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: #94a3b8;
+      font-size: 10.5px;
+      color: #38bdf8;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
-    footer {
-      text-align: center;
-      padding: 36px 20px;
-      border-top: 1px solid rgba(34, 211, 238, 0.16);
-      color: #64748b;
-      font-size: 13px;
-    }
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero h1 { font-size: 30px; }
-      .stage { height: 320px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="nav-wrap">
-      <a href="#home" class="brand">
-        <span class="brand-dot"></span>
-        <span>J.A.R.V.I.S AI</span>
-      </a>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#features">70,000+ Features</a>
-        <a href="#dashboard">HUD Dashboard</a>
-        <a href="#platforms">Windows & iPhone</a>
-      </div>
-      <div class="nav-actions">
-        <a href="#features" class="btn-ghost">Explore</a>
-        <a href="#platforms" class="btn-solid">Get Started →</a>
-      </div>
-    </div>
-  </header>
-
-  <section id="home" class="hero">
-    <div class="pill">
-      <span class="pulse-dot"></span>
-      <span>QUANTUM PARTICLE MATRIX // VIRTUAL GIRL AI ASSISTANT</span>
-    </div>
-
-    <div class="stage">
-      <canvas id="aiCanvas"></canvas>
-      <div class="stage-hud">
-        <span>ARIA // HOLOGRAPHIC AI</span>
-        <button class="morph-btn" onclick="scatterParticles()">Re-Form Particles ↻</button>
-      </div>
-    </div>
-
-    <h1>
-      Your <span class="grad">Virtual AI Assistant</span> that lives inside the system
-    </h1>
-    <p class="hero-sub">
-      Watch <strong>ARIA</strong> assemble from glowing quantum particles. Backed by <strong>70,000+ autonomous AI features</strong> to control your Windows PC & iPhone, write code, secure your data, and automate everything.
-    </p>
-
-    <div class="cta-box">
-      <span style="font-size:13px; color:#cbd5e1;"><strong>J.A.R.V.I.S AI v10.0</strong> • Free for Windows & iPhone</span>
-      <a href="#platforms" class="btn-solid">Download Now ↓</a>
-    </div>
-  </section>
-
-  <section id="features" class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Complete Capability Matrix</span>
-      <h2>Explore All 70,000+ AI Features</h2>
-      <p>Search any feature below or explore the 9 core neural divisions built inside J.A.R.V.I.S AI v10.0.</p>
-    </div>
-
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-val">70,000+</div>
-        <div class="stat-lbl">Total AI Features & Skills</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">25,000+</div>
-        <div class="stat-lbl">Coding & GitHub Automations</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">15,000+</div>
-        <div class="stat-lbl">Windows & iPhone Controls</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">0.08s</div>
-        <div class="stat-lbl">Real-Time Voice Latency</div>
-      </div>
-    </div>
-
-    <div class="filter-bar">
-      <input type="text" id="featureSearch" class="search-input" onkeyup="filterFeatures()" placeholder="Search 70,000+ features (e.g. GitHub, Windows, Security, Voice)..." />
-    </div>
-
-    <div class="grid-3" id="featuresGrid">
-      <div class="f-card">
-        <span class="f-badge">DIVISION 01 • 12,000+ FEATURES</span>
-        <h3>Full Windows OS Control</h3>
-        <p>Hands-free control over your desktop apps, files, and system speed.</p>
-        <ul class="f-list">
-          <li>✦ Voice app launcher, window control & auto-shutdown</li>
-          <li>✦ Smart file organizer, PDF tools & batch renamer</li>
-          <li>✦ Live CPU, GPU & RAM performance booster</li>
-        </ul>
-      </div>
-
-      <div class="f-card">
-        <span class="f-badge">DIVISION 02 • 15,000+ FEATURES</span>
-        <h3>Autonomous Code & GitHub Engine</h3>
-        <p>Build full websites, apps, and scripts from a single command.</p>
-        <ul class="f-list">
-          <li>✦ Generates HTML, CSS, JS, Python, React & C++</li>
-          <li>✦ Direct GitHub commit, push & bug auto-fixing</li>
-          <li>✦ Instant terminal error detection & patching</li>
-        </ul>
-      </div>
-
-      <div class="f-card">
-        <span class="f-badge">DIVISION 03 • 8,500+ FEATURES</span>
-        <h3>Holographic Girl AI Companion</h3>
-        <p>Particle-based female AI avatar (ARIA) with natural voice & memory.</p>
-        <ul class="f-list">
-          <li>✦ Live particle wave voice & emotion response</li>
-          <li>✦ Fluent in English, Urdu, Hindi & 40+ languages</li>
-          <li>✦ Remembers your daily tasks, coding & preferences</li>
-        </ul>
-      </div>
-
-      <div class="f-card">
-        <span class="f-badge">DIVISION 04 • 9,000+ FEATURES</span>
-        <h3>Cyber Defense & Privacy Shield</h3>
-        <p>Local security engine to protect your files and identity 24/7.</p>
-        <ul class="f-list">
-          <li>✦ Real-time malware & suspicious network scanner</li>
-          <li>✦ Encrypted offline vault for passwords & keys</li>
-          <li>✦ 100% offline mode with zero cloud tracking</li>
-        </ul>
-      </div>
-
-      <div class="f-card">
-        <span class="f-badge">DIVISION 05 • 7,500+ FEATURES</span>
-        <h3>iPhone & Cross-Device Bridge</h3>
-        <p>Connect your iPhone and Windows PC into one unified AI system.</p>
-        <ul class="f-list">
-          <li>✦ Send WhatsApp, SMS & calls directly from PC</li>
-          <li>✦ Instant clipboard, photo & file Air-Sync</li>
-          <li>✦ Control your PC remotely from your iPhone</li>
-        </ul>
-      </div>
-
-      <div class="f-card">
-        <span class="f-badge">DIVISION 06 • 18,000+ FEATURES</span>
-        <h3>Live Vision, Research & IoT</h3>
-        <p>Screen reading, market intelligence, and smart hardware control.</p>
-        <ul class="f-list">
-          <li>✦ Reads your screen, charts & documents in real time</li>
-          <li>✦ Summarizes YouTube videos & crypto/stock trends</li>
-          <li>✦ Connects with Arduino, ESP32 & smart home devices</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- HUD DASHBOARD MOVED INSIDE FEATURES -->
-    <div id="dashboard" style="margin-top: 80px;">
-      <div class="sec-head">
-        <span class="sec-tag">Live Command Telemetry</span>
-        <h2>J.A.R.V.I.S // IRON HUD Dashboard</h2>
-        <p>Monitor all 70,000+ neural modules in real time from your unified control deck.</p>
-      </div>
-
-      <div class="hud-panel">
-        <div class="hud-bar">
-          <span>J.A.R.V.I.S // IRON HUD ONLINE</span>
-          <span style="color:#34d399;">● 70,412 ACTIVE FEATURES • ARC CORE STABLE</span>
-        </div>
-
-        <div class="hud-cols">
-          <div>
-            <div class="telemetry-box">
-              <span>Neural Skill Bank</span>
-              <strong>70,000+ Modules Loaded</strong>
-            </div>
-            <div class="telemetry-box">
-              <span>Virtual Assistant Avatar</span>
-              <strong>ARIA Particle Hologram (Active)</strong>
-            </div>
-            <div class="telemetry-box">
-              <span>Voice Matrix</span>
-              <strong>English • Urdu • Hindi Ready</strong>
-            </div>
-          </div>
-
-          <div>
-            <div class="core-ring">
-              <h4>JARVIS</h4>
-              <p>ARC CORE v10.0</p>
-              <p style="color:#22d3ee;">100.0% ONLINE</p>
-            </div>
-          </div>
-
-          <div>
-            <div class="telemetry-box">
-              <span>Cyber Defense Shield</span>
-              <strong>Quantum Firewall Active</strong>
-            </div>
-            <div class="telemetry-box">
-              <span>Connected Ecosystem</span>
-              <strong>Windows 11 + iPhone Sync</strong>
-            </div>
-            <div class="telemetry-box">
-              <span>Response Speed</span>
-              <strong>0.08s Ultra-Low Latency</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="hud-bottom">
-          <span>POWER LEVEL: 100.0%</span>
-          <span>ARC CORE • LIVE HUD VISUAL</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="platforms" class="wrap">
-    <div class="sec-head">
-      <span class="sec-tag">Download Center</span>
-      <h2>Available for Windows & iPhone</h2>
-      <p>Install J.A.R.V.I.S AI v10.0 on your desktop and sync with your mobile.</p>
-    </div>
-    <div class="grid-3">
-      <div class="f-card">
-        <span class="f-badge">DESKTOP EDITION</span>
-        <h3>Windows 10 & Windows 11</h3>
-        <p>Full system control, holographic particle overlay, and offline 70,000+ feature core.</p>
-        <button class="btn-solid" onclick="alert('Downloading J.A.R.V.I.S AI v10.0 for Windows...')">Download Windows (.exe)</button>
-      </div>
-      <div class="f-card">
-        <span class="f-badge">MOBILE COMPANION</span>
-        <h3>iPhone & iOS App</h3>
-        <p>Voice assistant, remote PC file access, and instant notification bridge.</p>
-        <button class="btn-solid" onclick="alert('Opening iOS Companion Link...')">Download for iPhone</button>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    J.A.R.V.I.S AI v10.0 • Virtual Girl AI Assistant (ARIA) • 70,000+ Autonomous Features
-  </footer>
-  <script>
-    (function () {
-      var canvas = document.getElementById('aiCanvas');
-      var ctx = canvas.getContext('2d');
-      var W = 540;
-      var H = 380;
-      canvas.width = W;
-      canvas.height = H;
-
-      var particles = [];
-      var time = 0;
-
-      function buildGirlAvatarPoints() {
-        var pts = [];
-        var cx = W / 2;
-        var cy = H / 2 - 20;
-
-        // 1. Face Contour
-        for (var a = 0; a < Math.PI * 2; a += 0.05) {
-          var rx = 46 * Math.cos(a);
-          var ry = (a > 0 && a < Math.PI ? 62 : 54) * Math.sin(a);
-          pts.push({ x: cx + rx, y: cy + ry, c: '#22d3ee', s: 2.1 });
-        }
-
-        // 2. Inner Facial Glow Mesh
-        for (var i = 0; i < 100; i++) {
-          var ang = Math.random() * Math.PI * 2;
-          var rad = Math.random() * 38;
-          pts.push({
-            x: cx + rad * Math.cos(ang),
-            y: cy + rad * 1.15 * Math.sin(ang),
-            c: 'rgba(103, 232, 249, 0.55)',
-            s: 1.4
-          });
-        }
-
-        // 3. Long Flowing Holographic Hair
-        for (var j = 0; j < 320; j++) {
-          var side = j % 2 === 0 ? -1 : 1;
-          var t = j / 320;
-          var spread = 44 + Math.sin(t * Math.PI * 1.3) * 42 + (Math.random() * 15);
-          var hx = cx + side * spread;
-          var hy = (cy - 60) + t * 210;
-          pts.push({
-            x: hx,
-            y: hy,
-            c: j % 3 === 0 ? '#a855f7' : '#38bdf8',
-            s: 1.9
-          });
-        }
-
-        // 4. Hair Crown
-        for (var ca = Math.PI; ca <= Math.PI * 2; ca += 0.05) {
-          for (var cr = 48; cr <= 70; cr += 5) {
-            pts.push({
-              x: cx + cr * Math.cos(ca),
-              y: cy - 10 + cr * 0.95 * Math.sin(ca),
-              c: '#818cf8',
-              s: 1.8
-            });
-          }
-        }
-
-        // 5. Glowing AI Eyes
-        var eyeOffsets = [-18, 18];
-        for (var e = 0; e < eyeOffsets.length; e++) {
-          var ox = eyeOffsets[e];
-          for (var ea = 0; ea < Math.PI * 2; ea += 0.25) {
-            pts.push({
-              x: cx + ox + 7 * Math.cos(ea),
-              y: cy - 6 + 3.8 * Math.sin(ea),
-              c: '#34d399',
-              s: 2.3
-            });
-          }
-          pts.push({ x: cx + ox, y: cy - 6, c: '#ffffff', s: 2.7 });
-        }
-
-        // 6. Nose & Lips
-        for (var ny = -2; ny <= 14; ny += 4) {
-          pts.push({ x: cx, y: cy + ny, c: '#67e8f9', s: 1.5 });
-        }
-        for (var lx = -12; lx <= 12; lx += 1.8) {
-          pts.push({
-            x: cx + lx,
-            y: cy + 27 + Math.cos((lx / 12) * Math.PI) * 2.5,
-            c: '#f472b6',
-            s: 2.1
-          });
-        }
-
-        // 7. Neck & Cyber Shoulders
-        for (var sy2 = 60; sy2 <= 98; sy2 += 5) {
-          pts.push({ x: cx - 17, y: cy + sy2, c: '#22d3ee', s: 1.9 });
-          pts.push({ x: cx + 17, y: cy + sy2, c: '#22d3ee', s: 1.9 });
-        }
-        for (var sx = -130; sx <= 130; sx += 3.5) {
-          var sy = cy + 98 + Math.pow(Math.abs(sx) / 130, 1.75) * 60;
-          pts.push({ x: cx + sx, y: sy, c: '#06b6d4', s: 2.2 });
-          if (Math.abs(sx) < 85) {
-            pts.push({ x: cx + sx, y: sy + 18, c: '#34d399', s: 1.5 });
-          }
-        }
-
-        // 8. Ambient Orbiting Particles
-        for (var k = 0; k < 85; k++) {
-          pts.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            c: 'rgba(34, 211, 238, 0.55)',
-            s: 1.5,
-            ambient: true
-          });
-        }
-
-        return pts;
-      }
-
-      var avatarTargets = buildGirlAvatarPoints();
-
-      function initParticles() {
-        particles = [];
-        for (var i = 0; i < avatarTargets.length; i++) {
-          var t = avatarTargets[i];
-          particles.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            tx: t.x,
-            ty: t.y,
-            c: t.c,
-            s: t.s,
-            ambient: t.ambient || false,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-      }
-
-      window.scatterParticles = function () {
-        for (var i = 0; i < particles.length; i++) {
-          particles[i].x = Math.random() * W;
-          particles[i].y = Math.random() * H;
-        }
-      };
-
-      function renderLoop() {
-        ctx.clearRect(0, 0, W, H);
-        time += 0.035;
-
-        for (var i = 0; i < particles.length; i++) {
-          var p = particles[i];
-          if (p.ambient) {
-            p.y -= 0.45;
-            p.x += Math.sin(time + p.phase) * 0.3;
-            if (p.y < 0) p.y = H;
-          } else {
-            var floatX = Math.sin(time + p.phase) * 1.6;
-            var floatY = Math.cos(time * 0.9 + p.phase) * 1.8;
-            p.x += (p.tx + floatX - p.x) * 0.048;
-            p.y += (p.ty + floatY - p.y) * 0.048;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2);
-          ctx.fillStyle = p.c;
-          ctx.fill();
-        }
-
-        requestAnimationFrame(renderLoop);
-      }
-
-      initParticles();
-      renderLoop();
-    })();
-
-    function filterFeatures() {
-      var q = document.getElementById('featureSearch').value.toLowerCase();
-      var cards = document.querySelectorAll('#featuresGrid .f-card');
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].style.display = cards[i].innerText.toLowerCase().indexOf(q) > -1 ? 'block' : 'none';
-      }
-    }
-  </script>
-</body>
-</html>
+    .j-agent-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
