@@ -3,173 +3,256 @@
 <head>
 <link rel="icon" href="/jarvis.ico" sizes="any" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>J.A.R.V.I.S LIGER | Official AI Assistant &amp; Command Center for Windows</title>
-<meta name="description" content="Download J.A.R.V.I.S LIGER v10.0 for Windows — Real-time Voice AI, Offline Mode, 4-Agent Live Video Meeting Room, Webcam Mood AI &amp; Anti-Copy Hardware Licensing.">
-<meta name="keywords" content="Jarvis Liger, Jarvis AI Windows, Baba Jee AI, AI Assistant Download, Windows Command Center">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S. LIGER v11.0 | Official AI Command Center for Windows</title>
+<meta name="description" content="Download J.A.R.V.I.S. LIGER v11.0 for Windows — Real-Time Voice AI, Offline Engine, Unlimited Custom Agents, 4-Agent Meeting Room & Anti-Copy Hardware Licensing.">
 <link rel="canonical" href="https://vercel.app">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#03040a;--ink:#eef4ff;--mute:#93a0bd;--ice:#5ee7ff;--ember:#ffb347;--mint:#00ffa3;--gold:#facc15}
+:root{
+  --bg:#020611;--card:rgba(8,18,38,0.82);--ink:#f1f7ff;--mute:#94a3b8;
+  --cyan:#38bdf8;--mint:#00ffa3;--gold:#facc15;--border:rgba(56,189,248,0.24);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:300 17px/1.7 Sora,sans-serif;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-h1,h2{font-family:Syncopate,sans-serif;line-height:1.15}
-h1{font-size:clamp(1.6rem,6vw,4.4rem);background:linear-gradient(100deg,#fff 30%,var(--ice),#fff 70%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-h2{font-size:clamp(1.5rem,4.5vw,3rem);margin-bottom:24px}
-@keyframes shine{to{background-position:-250%}}
-section{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:85px 6vw}
-p{max-width:650px;color:var(--mute)}
-.btn{display:inline-block;margin-top:32px;padding:18px 40px;border-radius:60px;background:var(--ember);color:#190d00;font-weight:600;text-decoration:none;box-shadow:0 0 40px #ffb34788;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:scale(1.05);box-shadow:0 0 70px #ffb347}
-.btn-outline{display:inline-block;margin-top:20px;padding:14px 30px;border-radius:60px;border:1px solid var(--ice);color:var(--ice);font-weight:600;text-decoration:none;transition:.2s}
-.btn-outline:hover{background:rgba(94,231,255,.12)}
-.scene>*{opacity:0;transform:translateY(40px);transition:.9s}
-.scene.on>*{opacity:1;transform:none}
-.list{list-style:none;width:100%;max-width:920px;text-align:left;margin-top:20px}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:24px 0;border-top:1px solid #5ee7ff33}
-.list b{font-weight:600;color:var(--ice);font-size:1.12rem}
-.list span{color:var(--mute)}
-.hud-box{width:100%;max-width:1060px;margin-top:36px;background:radial-gradient(circle at 50% 45%,#0b2545 0%,#040a17 75%);border:1px solid #5ee7ff55;border-radius:18px;padding:34px 24px;box-shadow:0 30px 100px #00b7ff33}
-.hud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px;text-align:left}
-.hud-card{background:rgba(6,16,32,.85);border:1px solid rgba(94,231,255,.22);border-radius:12px;padding:16px}
-.hud-card h4{color:var(--ice);font-size:.9rem;margin-bottom:6px}
-.hud-card p{font-size:.82rem}
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:26px;width:100%;max-width:1120px;margin-top:36px;text-align:left}
-.p-card{background:rgba(10,18,36,.85);border:1px solid rgba(94,231,255,.25);border-radius:20px;padding:32px 26px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(10px);transition:transform .25s}
-.p-card:hover{transform:translateY(-6px)}
-.p-card.pro{border:2px solid var(--gold);box-shadow:0 0 40px rgba(250,204,21,.22)}
-.p-tag{font-size:.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-.p-price{font-family:Syncopate,sans-serif;font-size:2.4rem;color:#fff;margin:6px 0 14px}
-.p-price small{font-family:Sora,sans-serif;font-size:.9rem;color:var(--mute)}
-.p-feats{list-style:none;margin:16px 0 26px;font-size:.92rem;color:var(--mute)}
-.p-feats li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.p-feats li strong{color:var(--ink)}
-details{width:100%;max-width:740px;text-align:left;border-bottom:1px solid #ffffff22;padding:18px 0}
-summary{cursor:pointer;font-weight:600;color:var(--ink)}
-.dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);transition:.5s;z-index:5;white-space:nowrap}
-.dock .btn{margin:0;padding:13px 30px}
-.dock.show{transform:translate(-50%,0)}
-#bar{position:fixed;top:0;left:0;height:3px;background:var(--ice);z-index:9}
-footer{padding:40px 20px 110px;text-align:center;color:var(--mute);font-size:.85rem}
-@media(max-width:600px){.list li{grid-template-columns:1fr;gap:6px}}
+body{
+  background:radial-gradient(circle at 50% 0%,#0b2247 0%,#020611 68%);
+  color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.7;overflow-x:hidden;
+}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--mint),var(--gold));z-index:99}
+header{
+  position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:15px 6%;background:rgba(2,6,17,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+}
+.brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:2px;color:#fff;text-decoration:none}
+.brand span{color:var(--cyan)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--mute);text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s}
+nav a:hover{color:var(--cyan)}
+.nav-dl{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#020611!important;padding:9px 20px;border-radius:50px;font-weight:700!important}
+section{padding:90px 6%;max-width:1280px;margin:0 auto;text-align:center}
+.badge{
+  display:inline-block;padding:7px 18px;border-radius:50px;background:rgba(0,255,163,0.1);
+  border:1px solid rgba(0,255,163,0.35);color:var(--mint);font-size:.78rem;font-weight:700;letter-spacing:1.2px;margin-bottom:18px;
+}
+h1{
+  font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5.2vw,4.2rem);font-weight:900;line-height:1.12;margin-bottom:18px;
+  background:linear-gradient(110deg,#ffffff 20%,var(--cyan) 50%,var(--mint) 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,3.5vw,2.5rem);margin-bottom:14px;color:#fff}
+.sub{max-width:720px;margin:0 auto 34px;color:var(--mute);font-size:1.03rem}
+.cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-main{
+  padding:16px 36px;border-radius:60px;background:linear-gradient(135deg,var(--cyan),var(--mint));
+  color:#020611;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:0 0 38px rgba(0,255,163,0.35);transition:.25s;
+}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(56,189,248,0.65)}
+.btn-sec{
+  padding:16px 32px;border-radius:60px;background:rgba(15,28,54,0.85);
+  border:1px solid var(--cyan);color:#fff;font-weight:600;text-decoration:none;transition:.25s;
+}
+.btn-sec:hover{background:rgba(56,189,248,0.16)}
+.dash-wrap{
+  margin-top:46px;border-radius:20px;padding:12px;
+  background:linear-gradient(145deg,rgba(56,189,248,0.35),rgba(0,255,163,0.15));box-shadow:0 35px 120px rgba(0,183,255,0.28);
+}
+.dash-inner{background:#040b18;border-radius:14px;padding:28px;text-align:left;border:1px solid rgba(56,189,248,0.25)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.d-box{background:rgba(10,22,45,0.92);border:1px solid var(--border);border-radius:14px;padding:20px}
+.d-box h4{color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.86rem;margin-bottom:8px}
+.d-box p{color:var(--mute);font-size:.88rem}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:38px;text-align:left}
+.f-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;backdrop-filter:blur(12px);transition:.25s}
+.f-card:hover{border-color:var(--mint);transform:translateY(-4px)}
+.f-card h3{font-size:1.1rem;color:#fff;margin:10px 0 8px}
+.f-card p{color:var(--mute);font-size:.92rem}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:42px;text-align:left}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.p-card.gold{border:2px solid var(--gold);box-shadow:0 0 40px rgba(250,204,21,0.22)}
+.p-tier{font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.p-amt{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:#fff;margin:8px 0}
+.p-amt span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:400;color:var(--mute)}
+.p-list{list-style:none;margin:16px 0 26px;font-size:.92rem;color:var(--mute)}
+.p-list li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.p-list li b{color:#fff}
+.faq-wrap{max-width:820px;margin:34px auto 0;text-align:left}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;color:#fff}
+details p{color:var(--mute);margin-top:10px;font-size:.92rem}
+footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;color:var(--mute);font-size:.9rem;background:rgba(2,6,17,0.92)}
+@media(max-width:700px){nav a:not(.nav-dl){display:none}}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas><div id="bar"></div>
+<div id="progress"></div>
+<canvas id="particles"></canvas>
 
-<section class="scene on" id="hero">
-<h1>Your computer,<br>now it listens</h1>
-<p>J.A.R.V.I.S LIGER v10.0 is an AI Command Center for Windows. Speak or type — online or 100% offline — to control apps, host 4-agent meetings, detect facial moods, and automate your entire workflow.</p>
-<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
-  <a class="btn dl" href="https://github.com">⬇ Download Free (6-Day Full Trial)</a>
-  <a class="btn-outline" href="#pricing" style="margin-top:32px">View Plans ($0 / $36 / $49)</a>
-</div>
-<p style="font-size:.85rem;margin-top:18px">Windows 10 / 11 (64-bit) • Built-in C++ Runtime • Anti-Copy Hardware Protected</p>
-</section>
+<header>
+  <a href="#" class="brand">🛡️ J.A.R.V.I.S. <span>LIGER</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#command-center">Dashboard</a>
+    <a href="#pricing">Pricing ($0 / $36 / $49)</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-dl" href="https://github.com">⬇ Download v11.0</a>
+  </nav>
+</header>
 
-<section class="scene">
-<h2>What is J.A.R.V.I.S LIGER?</h2>
-<p>Instead of opening dozens of apps and menus, tell your AI Command Center what you need. It plans the steps, routes tasks across specialized agents, and works even without internet.</p>
-<ul class="list">
-  <li><b>100% Offline + Multi-API</b><span>Works without internet using local offline AI &amp; voice, or supercharge it with Gemini, ChatGPT, Grok, ElevenLabs &amp; Tavily APIs.</span></li>
-  <li><b>4-Agent Video Meeting Room</b><span>Host live Zoom-style meetings with JARVIS, ATLAS, VALKYRIE &amp; NOVA in distinct male &amp; female voices.</span></li>
-  <li><b>Webcam Mood &amp; Vision AI</b><span>Detects your facial mood in real time and adapts its warmth, care, and responses like a true partner.</span></li>
-  <li><b>Drag-and-Drop HUD Studio</b><span>Click Edit UI to move buttons with your mouse, change theme colors, or create custom Python/AI buttons live.</span></li>
-</ul>
-</section>
-<section class="scene" id="dashboard">
-<h2>The command center</h2>
-<p>Everything on one screen: AI agents, system health, one-click auto-updates, approvals, and a live task timeline.</p>
-<div class="hud-box">
-  <div style="color:var(--mint);font-weight:600;letter-spacing:2px;font-size:.85rem">● SYSTEM ONLINE — ZERO-DELAY VOICE &amp; OFFLINE ENGINE ACTIVE</div>
-  <h3 style="font-family:Syncopate,sans-serif;font-size:1.8rem;color:#fff;margin:12px 0 4px">J.A.R.V.I.S   L I G E R</h3>
-  <div style="color:var(--ice);font-size:.8rem;letter-spacing:1.5px">PERSONAL AI  •  VOICE  •  COMPUTER CONTROL</div>
-  <div class="hud-grid">
-    <div class="hud-card"><h4>🤖 10 Specialized Agents</h4><p>Research, Coding, Security, Browser, File, Email &amp; System Agents working in parallel.</p></div>
-    <div class="hud-card"><h4>🎥 4-Agent Meeting Room</h4><p>Live Zoom-style video conference with distinct male &amp; female AI voices.</p></div>
-    <div class="hud-card"><h4>📊 Live System Health</h4><p>Real-time CPU, RAM, Disk &amp; Network monitoring with one-click Software Updates.</p></div>
-    <div class="hud-card"><h4>🛡️ Approval-First Security</h4><p>Every critical file or terminal action requires your explicit approval first.</p></div>
+<section id="hero">
+  <div class="badge">⚡ OFFICIAL RELEASE v11.0 • WINDOWS 10 / 11 • HARDWARE-ID PROTECTED</div>
+  <h1>Your Windows PC,<br>Now Alive &amp; Listening</h1>
+  <p class="sub"><strong>J.A.R.V.I.S. LIGER v11.0</strong> is an AI Command Center with Unlimited Custom Agents, 4-Agent Video Meetings, 100% Offline Engine, Webcam Mood AI, and Live Screen Co-Pilot.</p>
+  <div class="cta-row">
+    <a class="btn-main" href="https://github.com">⬇ Download Setup (6-Day Free Trial)</a>
+    <a class="btn-sec" href="#pricing">👑 Unlock 60% or 100% Lifetime Key</a>
   </div>
-</div>
-</section>
-
-<section class="scene" id="pricing">
-<h2>Simple, Hardware-Locked Plans</h2>
-<p>Every license is locked to your PC's Hardware ID (HWID) against unauthorized copying. Start with all features unlocked for 6 days free.</p>
-<div class="pricing-grid">
-  <div class="p-card">
-    <div>
-      <div class="p-tag" style="color:var(--ice)">Starter Trial</div>
-      <div class="p-price">$0 <small>/ 6 Days</small></div>
-      <p style="font-size:.9rem">Test 100% of every feature free for 6 full days on your Windows PC.</p>
-      <ul class="p-feats">
-        <li><strong>100% Features Unlocked</strong> for 6 Days</li>
-        <li>Real-Time Voice &amp; Offline Mode</li>
-        <li>4-Agent Live Team Meeting Room</li>
-        <li>Auto-locks after 6 days</li>
-      </ul>
+  <p style="margin-top:14px;font-size:.84rem;color:var(--mute)">Direct EXE Download (`JARVIS_AI_Setup_v11.exe`) • Built-in C++ Runtime • WhatsApp Activation: +971 56 568 3586</p>
+  <div class="dash-wrap" id="command-center">
+    <div class="dash-inner">
+      <div class="dash-top">
+        <div>
+          <span style="color:var(--mint);font-weight:700;font-size:.82rem;letter-spacing:1.5px">● SYSTEM ONLINE • HOLOGRAM HUD v11.0</span>
+          <h3 style="font-family:'Orbitron',sans-serif;font-size:1.3rem;margin-top:4px">J.A.R.V.I.S. LIGER — MULTI-AGENT COMMAND CENTER</h3>
+        </div>
+        <a href="https://github.com" style="color:var(--cyan);font-weight:700;text-decoration:none;font-size:.9rem">⬇ Direct Installer v11.0 →</a>
+      </div>
+      <img src="dashboard.png" alt="J.A.R.V.I.S. LIGER Command Center" onerror="this.style.display='none'" style="width:100%;border-radius:12px;margin-top:18px;border:1px solid rgba(56,189,248,0.35)">
+      <div class="dash-stats">
+        <div class="d-box"><h4>🤖 UNLIMITED CUSTOM AGENTS</h4><p>Create agents for TikTok, Excel, Video Editing &amp; System Health — each with its own voice &amp; saved paths.</p></div>
+        <div class="d-box"><h4>🎥 4-AGENT LIVE MEETING ROOM</h4><p>Zoom-style live video room with JARVIS, ATLAS, VALKYRIE &amp; NOVA plus your custom agents.</p></div>
+        <div class="d-box"><h4>🖥 LIVE SCREEN CO-PILOT</h4><p>Reads your active screen in real time to debug code, summarize pages, and assist hands-free.</p></div>
+        <div class="d-box"><h4>🔌 100% OFFLINE + MULTI-API</h4><p>Works without internet via local offline AI &amp; voice, or connect Gemini, ChatGPT, Grok, ElevenLabs &amp; Tavily.</p></div>
+      </div>
     </div>
-    <a class="btn-outline dl" href="https://github.com" style="text-align:center;width:100%">⬇ Download Free Trial</a>
   </div>
-  <div class="p-card" style="border-color:var(--mint)">
-    <div>
-      <div class="p-tag" style="color:var(--mint)">Standard Edition</div>
-      <div class="p-price">$36 <small>/ Lifetime</small></div>
-      <p style="font-size:.9rem">Ideal for daily productivity with <strong>60% core automation features</strong> unlocked forever.</p>
-      <ul class="p-feats">
-        <li><strong>60% Core Features</strong> Unlocked Forever</li>
-        <li>Zero-Delay Voice + 100% Offline Mode</li>
-        <li>PC App, File, Email &amp; Web Control</li>
-        <li>Hardware-ID Anti-Copy Locked (1 PC)</li>
-      </ul>
-    </div>
-    <a class="btn-outline" href="https://wa.me+971565683586" target="_blank" style="text-align:center;width:100%;border-color:var(--mint);color:var(--mint)">💳 Get Standard Key ($36)</a>
-  </div>
-  <div class="p-card pro">
-    <div>
-      <div class="p-tag" style="color:var(--gold)">👑 Ultimate Pro (100%)</div>
-      <div class="p-price">$49 <small>/ Lifetime</small></div>
-      <p style="font-size:.9rem">Complete access to <strong>all 69,620+ features</strong>, multi-agent room &amp; live studio.</p>
-      <ul class="p-feats">
-        <li><strong>100% All 69,620+ Features</strong> Unlocked</li>
-        <li>4-Agent Video Room + Webcam Mood AI</li>
-        <li>Drag-and-Drop Dashboard Studio</li>
-        <li>Multi-API (GPT, Grok, ElevenLabs, Tavily)</li>
-        <li>One-Click In-App Software Updates</li>
-      </ul>
-    </div>
-    <a class="btn" href="https://wa.me+971565683586" target="_blank" style="text-align:center;width:100%;margin-top:10px">👑 Get Ultimate Pro ($49)</a>
-  </div>
-</div>
 </section>
 
-<section class="scene">
-<h2>Questions &amp; Answers</h2>
-<details><summary>Does it work without an internet connection?</summary><p style="margin-top:10px">Yes! Built-in Offline Mode automatically switches to local voice and desktop automation whenever you are offline.</p></details>
-<details><summary>How does the Anti-Copy Hardware Lock work?</summary><p style="margin-top:10px">Each license key is cryptographically bound to your PC's unique Motherboard/CPU Hardware ID so copied folders cannot run on unauthorized machines.</p></details>
-<details><summary>How do I update to newer versions later?</summary><p style="margin-top:10px">Simply click the "Software &amp; Updates" button on the top-right of your dashboard — it downloads and installs updates automatically without losing your settings.</p></details>
+<section id="features">
+  <div class="badge">ENGINEERED FOR SPEED, PRIVACY &amp; FULL CONTROL</div>
+  <h2>Next-Generation Capabilities</h2>
+  <p class="sub">Replace dozens of separate tools with one intelligent, voice-driven desktop partner.</p>
+  <div class="feat-grid">
+    <div class="f-card"><div style="font-size:1.8rem">🎙️</div><h3>Zero-Delay Natural Voice</h3><p>Speak naturally in English, Urdu, or Hindi with instant voice replies and hands-free wake word.</p></div>
+    <div class="f-card"><div style="font-size:1.8rem">📊</div><h3>Headless Excel &amp; File Master</h3><p>Clean duplicates, filter rows, calculate totals, and organize folders silently without opening Excel.</p></div>
+    <div class="f-card"><div style="font-size:1.8rem">📱</div><h3>Headless Social Media Agent</h3><p>Save your TikTok, YouTube, or Instagram links permanently and check live stats silently in background.</p></div>
+    <div class="f-card"><div style="font-size:1.8rem">🛡️</div><h3>Intruder Security Guard</h3><p>One-click guard monitors your PC when you step away, snaps intruder photos, and locks Windows.</p></div>
+    <div class="f-card"><div style="font-size:1.8rem">🎨</div><h3>Drag-and-Drop HUD Studio</h3><p>Click Edit UI to drag buttons live with your mouse, change colors, and create custom action buttons.</p></div>
+    <div class="f-card"><div style="font-size:1.8rem">🔄</div><h3>One-Click Auto-Updater</h3><p>Upgrade to newer versions directly from Software &amp; Updates without reinstalling.</p></div>
+  </div>
 </section>
 
-<div class="dock" id="dock">
-  <a class="btn dl" href="https://github.com">⬇ Download Jarvis Liger v10.0</a>
-</div>
+<section id="pricing">
+  <div class="badge">HARDWARE-ID (HWID) ANTI-COPY LICENSED</div>
+  <h2>Download &amp; Choose Your Plan</h2>
+  <p class="sub">Download the setup file below for your <strong>6-Day Free Trial (100% Features)</strong>. For lifetime activation keys, pay online via WhatsApp: <strong>+971 56 568 3586</strong>.</p>
 
-<footer>© 2026 J.A.R.V.I.S LIGER • Developed by Tayyab Official • All Rights Reserved</footer>
+  <div class="price-grid">
+    <div class="p-card">
+      <div>
+        <div class="p-tier" style="color:var(--cyan)">Plan 01 • Free Trial</div>
+        <div class="p-amt">$0 <span>/ 6 Days Full Access</span></div>
+        <p style="font-size:.9rem;color:var(--mute)">Test <strong>100% of every Pro feature</strong> completely free for 6 full days on your PC.</p>
+        <ul class="p-list">
+          <li><b>100% All Features Unlocked</b> for 6 Days</li>
+          <li>Unlimited Custom Agents &amp; Meeting Room</li>
+          <li>Offline Mode + Live Screen Co-Pilot</li>
+          <li>Auto-locks after 6 days</li>
+        </ul>
+      </div>
+      <a class="btn-sec" href="https://github.com" style="text-align:center;width:100%">⬇ Download Free Trial (.exe)</a>
+    </div>
+
+    <div class="p-card" style="border-color:var(--mint)">
+      <div>
+        <div class="p-tier" style="color:var(--mint)">Plan 02 • Standard (60%)</div>
+        <div class="p-amt">$36 <span>/ Lifetime License</span></div>
+        <p style="font-size:.9rem;color:var(--mute)">Unlock <strong>60% core automation features</strong> forever on 1 Windows PC (Anti-Copy Locked).</p>
+        <ul class="p-list">
+          <li><b>60% Core Features</b> Unlocked Forever</li>
+          <li>Zero-Delay Voice + 100% Offline Engine</li>
+          <li>App Control, Web Search &amp; File Tools</li>
+          <li>Locked to your PC Hardware ID (HWID)</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn-sec" href="https://wa.me" target="_blank" style="text-align:center;width:100%;border-color:var(--mint);color:var(--mint)">💬 Order $36 Key on WhatsApp</a>
+        <a href="https://github.com" style="text-align:center;font-size:.82rem;color:var(--mute);text-decoration:none">⬇ Download Setup File First</a>
+      </div>
+    </div>
+
+    <div class="p-card gold">
+      <div>
+        <div class="p-tier" style="color:var(--gold)">👑 Plan 03 • Ultimate Pro (100%)</div>
+        <div class="p-amt">$49 <span>/ Lifetime Full Suite</span></div>
+        <p style="font-size:.9rem;color:var(--ink)">Unlock <strong>all 69,620+ enterprise features</strong>, unlimited custom agents &amp; priority updates.</p>
+        <ul class="p-list">
+          <li><b>100% All 69,620+ Features</b> Unlocked</li>
+          <li>Unlimited Custom Agents (TikTok, Excel, Video)</li>
+          <li>4-Agent Live Video Room + Webcam Mood AI</li>
+          <li>Multi-API (GPT, Grok, ElevenLabs, Tavily)</li>
+          <li>Anti-Copy Hardware-Locked + Free Updates</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a class="btn-main" href="https://wa.me" target="_blank" style="text-align:center;width:100%">👑 Buy $49 Full Pro on WhatsApp</a>
+        <a href="https://github.com" style="text-align:center;font-size:.82rem;color:var(--gold);text-decoration:none">⬇ Download Setup File First</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-wrap">
+    <details><summary>How do I get my License Key after downloading?</summary><p>Install and run <strong>JARVIS_AI_Setup_v11.exe</strong> to enjoy 6 days free. To activate the $36 (60%) or $49 (100%) lifetime plan, click any WhatsApp button above or message <strong>+971 56 568 3586</strong> with your PC Hardware ID shown inside the app.</p></details>
+    <details><summary>Can someone copy the installed folder to another laptop?</summary><p>No. Every license key is cryptographically bound to your computer's unique Motherboard/CPU Hardware ID (HWID), preventing unauthorized copying.</p></details>
+    <details><summary>Does it work without an internet connection?</summary><p>Yes! Built-in Offline Mode automatically handles voice commands, app control, file management, and local responses even when your Wi-Fi is off.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p style="color:#fff;font-weight:700;margin-bottom:6px">J.A.R.V.I.S. LIGER v11.0 • Developed by Tayyab Official (UAE)</p>
+  <p>Official Support &amp; Online License Activation WhatsApp: <a href="https://wa.me" target="_blank" style="color:var(--mint);text-decoration:none;font-weight:700">+971 56 568 3586</a></p>
+  <p style="margin-top:10px;font-size:.8rem">© 2026 J.A.R.V.I.S. LIGER. All Rights Reserved.</p>
+</footer>
 
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d');let w,h,pts=[];
-function rs(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
-rs();addEventListener('resize',rs);
-(function loop(){x.clearRect(0,0,w,h);x.fillStyle='#5ee7ff88';pts.forEach(p=>{p.x=(p.x+p.vx+w)%w;p.y=(p.y+p.vy+h)%h;x.fillRect(p.x,p.y,2,2)});requestAnimationFrame(loop)})();
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});
-document.querySelectorAll('.scene').forEach(s=>io.observe(s));
-addEventListener('scroll',()=>{
-  const sc=scrollY/(document.body.scrollHeight-innerHeight);
-  document.getElementById('bar').style.width=(sc*100)+'%';
-  document.getElementById('dock').classList.toggle('show',scrollY>450);
-});
-</script>
-</body>
-</html>
+const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
+let width, height, particles = [];
+const mouse = { x: null, y: null, radius: 140 };
+window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+function initParticles() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+  const count = Math.min(100, Math.floor((width * height) / 14000));
+  particles = Array.from({ length: count }, () => ({
+    x: Math.random() * width, y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, r: Math.random() * 2 + 1
+  }));
+}
+initParticles();
+window.addEventListener('resize', initParticles);
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > width) p.vx *= -1;
+    if (p.y < 0 || p.y > height) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56,189,248,0.85)'; ctx.fill();
+    for (let j = i + 1; j < particles.length; j++) {
+      const p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
+      if (d < 120) {
+        ctx.beginPath(); ctx.strokeStyle = `rgba(56,189,248,${0.22 * (1 - d / 120)})`;
+        ctx.lineWidth = 0.8; ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+    }
+    if (mouse.x !== null) {
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
