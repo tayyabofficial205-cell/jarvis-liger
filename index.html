@@ -5,64 +5,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S. LIGER v11.0 | Official AI Command Center for Windows</title>
-<meta name="description" content="Download J.A.R.V.I.S. LIGER v11.0 for Windows — Real-Time Voice AI, Offline Engine, Unlimited Custom Agents, 4-Agent Meeting Room & Anti-Copy Hardware Licensing.">
-<link rel="canonical" href="https://vercel.app">
-<link href="https://googleapis.com" rel="stylesheet">
+<meta name="description" content="Download J.A.R.V.I.S. LIGER v11.0 for Windows — Real-Time Voice AI, Offline Engine, Unlimited Custom Agents & Hardware-Locked Licensing.">
 <style>
 :root{
-  --bg:#020611;--card:rgba(8,18,38,0.84);--ink:#f1f7ff;--mute:#94a3b8;
-  --cyan:#38bdf8;--mint:#00ffa3;--gold:#facc15;--border:rgba(56,189,248,0.25);
+  --bg:#020611;--card:rgba(8,19,40,0.82);--ink:#f1f7ff;--mute:#94a3b8;
+  --cyan:#38bdf8;--mint:#00ffa3;--gold:#facc15;--border:rgba(56,189,248,0.28);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  background:radial-gradient(circle at 50% 0%,#0b2247 0%,#020611 68%);
-  color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.7;overflow-x:hidden;
+  background:radial-gradient(circle at 50% 0%,#0c264f 0%,#030917 55%,#01040b 100%);
+  background-image:
+    radial-gradient(rgba(56,189,248,0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%,#0c264f 0%,#020611 72%);
+  background-size:28px 28px, 100% 100%;
+  color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;
 }
-#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--mint),var(--gold));z-index:99}
+header,section,footer{position:relative;z-index:2}
 header{
   position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
-  padding:15px 6%;background:rgba(2,6,17,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+  padding:15px 6%;background:rgba(2,6,17,0.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
 }
-.brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:2px;color:#fff;text-decoration:none}
+.brand{font-weight:900;font-size:1.15rem;letter-spacing:2.5px;color:#fff;text-decoration:none}
 .brand span{color:var(--cyan)}
 nav{display:flex;gap:22px;align-items:center}
 nav a{color:var(--mute);text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s}
 nav a:hover{color:var(--cyan)}
-.nav-dl{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#020611!important;padding:9px 20px;border-radius:50px;font-weight:700!important}
+.nav-dl{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#020611!important;padding:9px 22px;border-radius:50px;font-weight:700!important}
 section{padding:88px 6%;max-width:1280px;margin:0 auto;text-align:center}
 .badge{
   display:inline-block;padding:7px 18px;border-radius:50px;background:rgba(0,255,163,0.1);
-  border:1px solid rgba(0,255,163,0.35);color:var(--mint);font-size:.78rem;font-weight:700;letter-spacing:1.2px;margin-bottom:18px;
+  border:1px solid rgba(0,255,163,0.38);color:var(--mint);font-size:.78rem;font-weight:700;letter-spacing:1.3px;margin-bottom:18px;
 }
 h1{
-  font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5.2vw,4.2rem);font-weight:900;line-height:1.12;margin-bottom:18px;
+  font-size:clamp(2.1rem,5.4vw,4.3rem);font-weight:900;line-height:1.12;margin-bottom:18px;letter-spacing:1px;
   background:linear-gradient(110deg,#ffffff 20%,var(--cyan) 50%,var(--mint) 80%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,3.5vw,2.5rem);margin-bottom:14px;color:#fff}
-.sub{max-width:720px;margin:0 auto 34px;color:var(--mute);font-size:1.03rem}
+h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:800;margin-bottom:14px;color:#fff}
+.sub{max-width:720px;margin:0 auto 34px;color:var(--mute);font-size:1.04rem}
 .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .btn-main{
-  padding:16px 36px;border-radius:60px;background:linear-gradient(135deg,var(--cyan),var(--mint));
-  color:#020611;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:0 0 38px rgba(0,255,163,0.35);transition:.25s;
+  padding:16px 38px;border-radius:60px;background:linear-gradient(135deg,var(--cyan),var(--mint));
+  color:#020611;font-weight:800;font-size:1rem;text-decoration:none;box-shadow:0 0 38px rgba(0,255,163,0.38);transition:.25s;cursor:pointer;border:none;
 }
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(56,189,248,0.65)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 0 65px rgba(56,189,248,0.68)}
 .btn-sec{
-  padding:16px 32px;border-radius:60px;background:rgba(15,28,54,0.85);
-  border:1px solid var(--cyan);color:#fff;font-weight:600;text-decoration:none;transition:.25s;
+  padding:16px 32px;border-radius:60px;background:rgba(12,26,52,0.88);
+  border:1px solid var(--cyan);color:#fff;font-weight:700;text-decoration:none;transition:.25s;cursor:pointer;
 }
-.btn-sec:hover{background:rgba(56,189,248,0.16)}
+.btn-sec:hover{background:rgba(56,189,248,0.18)}
 .dash-wrap{
   margin-top:46px;border-radius:20px;padding:12px;
-  background:linear-gradient(145deg,rgba(56,189,248,0.35),rgba(0,255,163,0.15));box-shadow:0 35px 120px rgba(0,183,255,0.28);
+  background:linear-gradient(145deg,rgba(56,189,248,0.4),rgba(0,255,163,0.16));box-shadow:0 35px 120px rgba(0,183,255,0.3);
 }
-.dash-inner{background:#040b18;border-radius:14px;padding:28px;text-align:left;border:1px solid rgba(56,189,248,0.25)}
+.dash-inner{background:#040b18;border-radius:14px;padding:28px;text-align:left;border:1px solid rgba(56,189,248,0.28)}
 .dash-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.08)}
 .dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
 .d-box{background:rgba(10,22,45,0.92);border:1px solid var(--border);border-radius:14px;padding:20px}
-.d-box h4{color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.86rem;margin-bottom:8px}
+.d-box h4{color:var(--cyan);font-size:.88rem;letter-spacing:1px;margin-bottom:8px}
 .d-box p{color:var(--mute);font-size:.88rem}
 .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:38px;text-align:left}
 .f-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;backdrop-filter:blur(12px);transition:.25s}
@@ -70,11 +73,11 @@ h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,3.5vw,2.5rem);margin
 .f-card h3{font-size:1.1rem;color:#fff;margin:10px 0 8px}
 .f-card p{color:var(--mute);font-size:.92rem}
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:42px;text-align:left}
-.p-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px 26px;display:flex;flex-direction:column;justify-content:space-between}
-.p-card.gold{border:2px solid var(--gold);box-shadow:0 0 40px rgba(250,204,21,0.22)}
-.p-tier{font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-.p-amt{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:#fff;margin:8px 0}
-.p-amt span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:400;color:var(--mute)}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px 26px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(12px)}
+.p-card.gold{border:2px solid var(--gold);box-shadow:0 0 42px rgba(250,204,21,0.25)}
+.p-tier{font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.p-amt{font-size:2.6rem;font-weight:900;color:#fff;margin:8px 0}
+.p-amt span{font-size:.9rem;font-weight:400;color:var(--mute)}
 .p-list{list-style:none;margin:16px 0 26px;font-size:.92rem;color:var(--mute)}
 .p-list li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
 .p-list li b{color:#fff}
@@ -82,7 +85,7 @@ h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,3.5vw,2.5rem);margin
 details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:12px}
 summary{cursor:pointer;font-weight:700;color:#fff}
 details p{color:var(--mute);margin-top:10px;font-size:.92rem}
-footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;color:var(--mute);font-size:.9rem;background:rgba(2,6,17,0.92)}
+footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;color:var(--mute);font-size:.9rem;background:rgba(2,6,17,0.94)}
 @media(max-width:700px){nav a:not(.nav-dl){display:none}}
 </style>
 </head>
@@ -97,27 +100,27 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
     <a href="#command-center">Dashboard</a>
     <a href="#pricing">Pricing ($0 / $36 / $49)</a>
     <a href="#faq">FAQ</a>
-    <a class="nav-dl" href="https://github.com">⬇ Download v11.0</a>
+    <a class="nav-dl" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/JARVIS_AI_Setup_v11.exe">⬇ Download v11.0</a>
   </nav>
 </header>
 
 <section id="hero">
-  <div class="badge">⚡ OFFICIAL RELEASE v11.0 • WINDOWS 10 / 11 • HARDWARE-ID PROTECTED</div>
+  <div class="badge">⚡ OFFICIAL RELEASE v11.0 • WINDOWS 10 / 11 • ANTI-COPY PROTECTED</div>
   <h1>Your Windows PC,<br>Now Alive &amp; Listening</h1>
   <p class="sub"><strong>J.A.R.V.I.S. LIGER v11.0</strong> is an AI Command Center with Unlimited Custom Agents, 4-Agent Video Meetings, 100% Offline Engine, Webcam Mood AI, and Live Screen Co-Pilot.</p>
   <div class="cta-row">
-    <a class="btn-main" href="https://github.com">⬇ Download Setup (6-Day Free Trial)</a>
+    <a class="btn-main" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/JARVIS_AI_Setup_v11.exe">⬇ Download Setup (6-Day Free Trial)</a>
     <a class="btn-sec" href="#pricing">👑 Unlock 60% or 100% Lifetime Key</a>
   </div>
-  <p style="margin-top:14px;font-size:.84rem;color:var(--mute)">Direct EXE Download (JARVIS_AI_Setup_v11.exe) • Built-in C++ Runtime • WhatsApp Activation: +971 56 568 3586</p>
+  <p style="margin-top:14px;font-size:.84rem;color:var(--mute)">Direct EXE Installer (JARVIS_AI_Setup_v11.exe) • Built-in C++ Runtime • WhatsApp Activation: +971 56 568 3586</p>
   <div class="dash-wrap" id="command-center">
     <div class="dash-inner">
       <div class="dash-top">
         <div>
           <span style="color:var(--mint);font-weight:700;font-size:.82rem;letter-spacing:1.5px">● SYSTEM ONLINE • HOLOGRAM HUD v11.0</span>
-          <h3 style="font-family:'Orbitron',sans-serif;font-size:1.3rem;margin-top:4px">J.A.R.V.I.S. LIGER — MULTI-AGENT COMMAND CENTER</h3>
+          <h3 style="font-size:1.3rem;margin-top:4px;letter-spacing:1px">J.A.R.V.I.S. LIGER — MULTI-AGENT COMMAND CENTER</h3>
         </div>
-        <a href="https://github.com" style="color:var(--cyan);font-weight:700;text-decoration:none;font-size:.9rem">⬇ Direct Installer v11.0 →</a>
+        <a href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/JARVIS_AI_Setup_v11.exe" style="color:var(--cyan);font-weight:700;text-decoration:none;font-size:.9rem">⬇ Direct Installer v11.0 →</a>
       </div>
       <img src="dashboard.png" alt="J.A.R.V.I.S. LIGER Command Center" onerror="this.style.display='none'" style="width:100%;border-radius:12px;margin-top:18px;border:1px solid rgba(56,189,248,0.35)">
       <div class="dash-stats">
@@ -143,10 +146,11 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
     <div class="f-card"><div style="font-size:1.8rem">🔄</div><h3>One-Click Auto-Updater</h3><p>Upgrade to newer versions directly from Software &amp; Updates without reinstalling.</p></div>
   </div>
 </section>
+
 <section id="pricing">
   <div class="badge">HARDWARE-ID (HWID) ANTI-COPY LICENSED</div>
   <h2>Download &amp; Choose Your Plan</h2>
-  <p class="sub">Download the setup file below for your <strong>6-Day Free Trial (100% Features)</strong>. For lifetime activation keys, pay online via WhatsApp: <strong>+971 56 568 3586</strong>.</p>
+  <p class="sub">Click any plan below to download <strong>JARVIS_AI_Setup_v11.exe</strong> immediately. For lifetime activation keys, upload your payment screenshot or message WhatsApp: <strong>+971 56 568 3586</strong>.</p>
 
   <div class="price-grid">
     <div class="p-card">
@@ -161,7 +165,7 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
           <li>Auto-locks after 6 days</li>
         </ul>
       </div>
-      <a class="btn-sec" href="https://github.com" style="text-align:center;width:100%">⬇ Download Free Trial (.exe)</a>
+      <a class="btn-sec plan-btn" data-plan="Free Trial ($0)" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/JARVIS_AI_Setup_v11.exe" style="text-align:center;width:100%">⬇ Download Free Trial (.exe)</a>
     </div>
 
     <div class="p-card" style="border-color:var(--mint)">
@@ -176,10 +180,7 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
           <li>Locked to your PC Hardware ID (HWID)</li>
         </ul>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <a class="btn-sec" href="https://wa.me" target="_blank" style="text-align:center;width:100%;border-color:var(--mint);color:var(--mint)">💬 Order $36 Key on WhatsApp</a>
-        <a href="https://github.com" style="text-align:center;font-size:.82rem;color:var(--mute);text-decoration:none">⬇ Download Setup File First</a>
-      </div>
+      <a class="btn-sec plan-btn" data-plan="Standard Plan ($36 — 60% Features)" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/JARVIS_AI_Setup_v11.exe" style="text-align:center;width:100%;border-color:var(--mint);color:var(--mint)">⬇ Download &amp; Buy $36 Key</a>
     </div>
 
     <div class="p-card gold">
@@ -195,43 +196,60 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
           <li>Anti-Copy Hardware-Locked + Free Updates</li>
         </ul>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <a class="btn-main" href="https://wa.me" target="_blank" style="text-align:center;width:100%">👑 Buy $49 Full Pro on WhatsApp</a>
-        <a href="https://github.com" style="text-align:center;font-size:.82rem;color:var(--gold);text-decoration:none">⬇ Download Setup File First</a>
-      </div>
+      <a class="btn-main plan-btn" data-plan="Ultimate Pro ($49 — 100% Features)" href="https://github.com/tayyabofficial205-cell/jarvis-liger/releases/download/V100.0/JARVIS_AI_Setup_v11.exe" style="text-align:center;width:100%">👑 Download &amp; Buy $49 Full Pro</a>
     </div>
   </div>
 </section>
-
 <section id="faq">
   <h2>Frequently Asked Questions</h2>
   <div class="faq-wrap">
-    <details><summary>How do I get my License Key after downloading?</summary><p>Install and run <strong>JARVIS_AI_Setup_v11.exe</strong> to enjoy 6 days free. To activate the $36 (60%) or $49 (100%) lifetime plan, click any WhatsApp button above or message <strong>+971 56 568 3586</strong> with your PC Hardware ID shown inside the app.</p></details>
+    <details><summary>How do I get my License Key after downloading?</summary><p>Install and run <strong>JARVIS_AI_Setup_v11.exe</strong> to enjoy 6 days free. To activate the $36 (60%) or $49 (100%) lifetime plan, upload your payment screenshot in the popup or message <strong>+971 56 568 3586</strong> on WhatsApp with your PC Hardware ID.</p></details>
     <details><summary>Can someone copy the installed folder to another laptop?</summary><p>No. Every license key is cryptographically bound to your computer's unique Motherboard/CPU Hardware ID (HWID), preventing unauthorized copying.</p></details>
     <details><summary>Does it work without an internet connection?</summary><p>Yes! Built-in Offline Mode automatically handles voice commands, app control, file management, and local responses even when your Wi-Fi is off.</p></details>
   </div>
 </section>
 
+<!-- PAYMENT SCREENSHOT & ACTIVATION POPUP -->
+<div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,17,0.88);z-index:200;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#071329;border:1px solid #38bdf8;border-radius:18px;max-width:460px;width:100%;padding:28px;text-align:left;box-shadow:0 0 60px rgba(56,189,248,0.4)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="color:#00ffa3;font-size:1.1rem">⬇️ SETUP DOWNLOADING...</h3>
+      <button onclick="document.getElementById('payModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer">✕</button>
+    </div>
+    <p style="font-size:.88rem;color:#cbd5e1;margin-bottom:14px">Your <strong>JARVIS_AI_Setup_v11.exe</strong> download has started! Enter your PC Hardware ID &amp; upload your online payment screenshot below to get your permanent License Key:</p>
+    <label style="font-size:.8rem;color:#38bdf8;font-weight:700">Selected Plan:</label>
+    <input id="mPlan" readonly style="width:100%;padding:9px;margin:4px 0 10px;background:#0d1f3d;border:1px solid #38bdf844;color:#facc15;border-radius:8px;font-weight:700">
+    <label style="font-size:.8rem;color:#38bdf8;font-weight:700">Your PC Hardware ID (Shown inside App):</label>
+    <input id="mHwid" placeholder="e.g. A94F12C8B01E" style="width:100%;padding:9px;margin:4px 0 10px;background:#0d1f3d;border:1px solid #38bdf844;color:#fff;border-radius:8px">
+    <label style="font-size:.8rem;color:#38bdf8;font-weight:700">Upload Payment Screenshot:</label>
+    <input type="file" id="mShot" accept="image/*" style="width:100%;padding:7px;margin:4px 0 14px;background:#0d1f3d;color:#94a3b8;border-radius:8px;font-size:.82rem">
+    <button onclick="sendWhatsAppOrder()" style="width:100%;padding:13px;border:none;border-radius:50px;background:linear-gradient(135deg,#38bdf8,#00ffa3);color:#020611;font-weight:800;cursor:pointer;font-size:.95rem">💬 Send Screenshot &amp; Get Key on WhatsApp</button>
+  </div>
+</div>
+
 <footer>
   <p style="color:#fff;font-weight:700;margin-bottom:6px">J.A.R.V.I.S. LIGER v11.0 • Developed by Tayyab Official (UAE)</p>
-  <p>Official Support &amp; Online License Activation WhatsApp: <a href="https://wa.me" target="_blank" style="color:var(--mint);text-decoration:none;font-weight:700">+971 56 568 3586</a></p>
+  <p>Official Support &amp; Online License Activation WhatsApp: <strong style="color:var(--mint)">+971 56 568 3586</strong></p>
   <p style="margin-top:10px;font-size:.8rem">© 2026 J.A.R.V.I.S. LIGER. All Rights Reserved.</p>
 </footer>
 
 <script>
 const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
-let width, height, particles = [];
-const mouse = { x: null, y: null, radius: 140 };
-window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+let width = 0, height = 0, particles = [];
+const mouse = { x: null, y: null, radius: 150 };
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
 
 function initParticles() {
   width = canvas.width = window.innerWidth;
   height = canvas.height = window.innerHeight;
-  const count = Math.min(100, Math.floor((width * height) / 14000));
+  const count = Math.min(115, Math.max(45, Math.floor((width * height) / 12500)));
   particles = Array.from({ length: count }, () => ({
-    x: Math.random() * width, y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6, r: Math.random() * 2 + 1
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.75,
+    vy: (Math.random() - 0.5) * 0.75,
+    r: Math.random() * 2.2 + 1.2
   }));
 }
 initParticles();
@@ -241,29 +259,63 @@ function animate() {
   ctx.clearRect(0, 0, width, height);
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i];
-    p.x += p.vx; p.y += p.vy;
+    p.x += p.vx;
+    p.y += p.vy;
     if (p.x < 0 || p.x > width) p.vx *= -1;
     if (p.y < 0 || p.y > height) p.vy *= -1;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(56,189,248,0.85)'; ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
+    ctx.fill();
+
     for (let j = i + 1; j < particles.length; j++) {
-      const p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
-      if (d < 120) {
-        ctx.beginPath(); ctx.strokeStyle = `rgba(56,189,248,${0.22 * (1 - d / 120)})`;
-        ctx.lineWidth = 0.8; ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      const p2 = particles[j];
+      const d = Math.hypot(p.x - p2.x, p.y - p2.y);
+      if (d < 130) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(56, 189, 248, ${0.26 * (1 - d / 130)})`;
+        ctx.lineWidth = 0.9;
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
       }
     }
+
     if (mouse.x !== null) {
       const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
       if (md < mouse.radius) {
-        ctx.beginPath(); ctx.strokeStyle = `rgba(0,255,163,${0.45 * (1 - md / mouse.radius)})`;
-        ctx.lineWidth = 1.1; ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(0, 255, 163, ${0.55 * (1 - md / mouse.radius)})`;
+        ctx.lineWidth = 1.2;
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.stroke();
       }
     }
   }
   requestAnimationFrame(animate);
 }
 animate();
+
+document.querySelectorAll('.plan-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const plan = this.getAttribute('data-plan') || '';
+    if (plan.includes('36') || plan.includes('49')) {
+      document.getElementById('mPlan').value = plan;
+      document.getElementById('payModal').style.display = 'flex';
+    }
+  });
+});
+
+function sendWhatsAppOrder() {
+  const plan = document.getElementById('mPlan').value;
+  const hwid = document.getElementById('mHwid').value.trim() || 'Will share after install';
+  const shot = document.getElementById('mShot').files.length > 0 ? 'Attached' : 'Sending now';
+  const msg = encodeURIComponent('Assalam o Alaikum Tayyab!\nPlan: ' + plan + '\nPC Hardware ID: ' + hwid + '\nPayment Screenshot: ' + shot + '\nPlease send my permanent License Key.');
+  window.open('https://wa.me' + msg, '_blank');
+}
+
 window.addEventListener('scroll', () => {
   const sc = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
   document.getElementById('progress').style.width = (sc * 100) + '%';
