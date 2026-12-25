@@ -10,8 +10,8 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
-  --bg:#020611;--card:rgba(8,18,38,0.82);--ink:#f1f7ff;--mute:#94a3b8;
-  --cyan:#38bdf8;--mint:#00ffa3;--gold:#facc15;--border:rgba(56,189,248,0.24);
+  --bg:#020611;--card:rgba(8,18,38,0.84);--ink:#f1f7ff;--mute:#94a3b8;
+  --cyan:#38bdf8;--mint:#00ffa3;--gold:#facc15;--border:rgba(56,189,248,0.25);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -23,7 +23,7 @@ body{
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--mint),var(--gold));z-index:99}
 header{
   position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
-  padding:15px 6%;background:rgba(2,6,17,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+  padding:15px 6%;background:rgba(2,6,17,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
 }
 .brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:2px;color:#fff;text-decoration:none}
 .brand span{color:var(--cyan)}
@@ -31,7 +31,7 @@ nav{display:flex;gap:22px;align-items:center}
 nav a{color:var(--mute);text-decoration:none;font-size:.9rem;font-weight:600;transition:.2s}
 nav a:hover{color:var(--cyan)}
 .nav-dl{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#020611!important;padding:9px 20px;border-radius:50px;font-weight:700!important}
-section{padding:90px 6%;max-width:1280px;margin:0 auto;text-align:center}
+section{padding:88px 6%;max-width:1280px;margin:0 auto;text-align:center}
 .badge{
   display:inline-block;padding:7px 18px;border-radius:50px;background:rgba(0,255,163,0.1);
   border:1px solid rgba(0,255,163,0.35);color:var(--mint);font-size:.78rem;font-weight:700;letter-spacing:1.2px;margin-bottom:18px;
@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
     <a class="btn-main" href="https://github.com">⬇ Download Setup (6-Day Free Trial)</a>
     <a class="btn-sec" href="#pricing">👑 Unlock 60% or 100% Lifetime Key</a>
   </div>
-  <p style="margin-top:14px;font-size:.84rem;color:var(--mute)">Direct EXE Download (`JARVIS_AI_Setup_v11.exe`) • Built-in C++ Runtime • WhatsApp Activation: +971 56 568 3586</p>
+  <p style="margin-top:14px;font-size:.84rem;color:var(--mute)">Direct EXE Download (JARVIS_AI_Setup_v11.exe) • Built-in C++ Runtime • WhatsApp Activation: +971 56 568 3586</p>
   <div class="dash-wrap" id="command-center">
     <div class="dash-inner">
       <div class="dash-top">
@@ -143,7 +143,6 @@ footer{border-top:1px solid var(--border);padding:44px 6%;text-align:center;colo
     <div class="f-card"><div style="font-size:1.8rem">🔄</div><h3>One-Click Auto-Updater</h3><p>Upgrade to newer versions directly from Software &amp; Updates without reinstalling.</p></div>
   </div>
 </section>
-
 <section id="pricing">
   <div class="badge">HARDWARE-ID (HWID) ANTI-COPY LICENSED</div>
   <h2>Download &amp; Choose Your Plan</h2>
@@ -256,3 +255,19 @@ function animate() {
     }
     if (mouse.x !== null) {
       const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < mouse.radius) {
+        ctx.beginPath(); ctx.strokeStyle = `rgba(0,255,163,${0.45 * (1 - md / mouse.radius)})`;
+        ctx.lineWidth = 1.1; ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('scroll', () => {
+  const sc = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  document.getElementById('progress').style.width = (sc * 100) + '%';
+});
+</script>
+</body>
+</html>
